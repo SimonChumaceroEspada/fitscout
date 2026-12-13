@@ -548,6 +548,10 @@ function feedRow(item, index, scores) {
   const snippet = item.snippet
     ? `<p class="feed-snippet">${escapeHtml(item.snippet)}</p>`
     : "";
+  const tags = (item.tags || [])
+    .slice(0, 5)
+    .map((tag) => `<span class="chip feed-tag">${escapeHtml(tag)}</span>`)
+    .join("");
   const meta = [item.company, item.location, item.salary, item.date]
     .filter(Boolean)
     .join(" · ");
@@ -556,7 +560,7 @@ function feedRow(item, index, scores) {
     item.source || "Web",
   )}</div><div class="feed-main"><h2 class="feed-title">${escapeHtml(
     item.title,
-  )}</h2>${snippet}<p class="feed-meta">${date}</p></div><div class="feed-score">${scoreText}</div><div class="feed-actions"><a class="text-button" href="${escapeHtml(
+  )}</h2>${snippet}${tags ? `<div class="feed-tags">${tags}</div>` : ""}<p class="feed-meta">${date}</p></div><div class="feed-score">${scoreText}</div><div class="feed-actions"><a class="text-button" href="${escapeHtml(
     item.url,
   )}" target="_blank" rel="noopener">Open job</a><button class="text-button" type="button" data-feed-index="${index}">Check fit</button></div></article>`;
 }
@@ -566,7 +570,7 @@ function renderFeed() {
   if (!data) return;
   const count = data.items.length;
   $("feed-meta").textContent = state.feedIsFinder
-    ? `API finder · ${count} links`
+    ? `API finder · best matches first · ${count} links`
     : data.date
       ? `Latest run: ${data.date} · ${count} links`
       : "No hunter run found.";
@@ -631,8 +635,15 @@ async function loadFinder() {
   form.append("max_results", "30");
   const old = button.textContent;
   button.disabled = true;
-  button.textContent = "Finding...";
+  button.innerHTML =
+    '<span class="spinner" aria-hidden="true"></span>Finding...';
   status.textContent = "Searching free APIs...";
+  $("feed-empty").hidden = true;
+  $("feed-list").innerHTML =
+    '<div class="finder-loading"><div class="loading-bar" aria-hidden="true"></div>' +
+    '<p class="finder-loading-text">Searching Himalayas, Remotive, RemoteOK and GetOnBoard...</p></div>' +
+    '<article class="feed-row skeleton-row"><div class="skeleton sk-sm"></div><div><div class="skeleton"></div><div class="skeleton sk-mt"></div></div><div></div><div></div></article>' +
+    '<article class="feed-row skeleton-row"><div class="skeleton sk-sm"></div><div><div class="skeleton"></div><div class="skeleton sk-mt"></div></div><div></div><div></div></article>';
   try {
     const response = await fetch("/finder/jobs", {
       method: "POST",
@@ -645,7 +656,9 @@ async function loadFinder() {
     state.feed = {
       date: "",
       items: data.items || [],
-      message: "hunter had no results today",
+      message: (data.items || []).length
+        ? ""
+        : "No API jobs found for this CV yet. Upload a PDF with clear skills, or try again later.",
     };
     state.feedIsFinder = true;
     const failed = Object.keys(data.errors || {});
@@ -654,6 +667,7 @@ async function loadFinder() {
       : "API finder ready.";
     renderFeed();
   } catch (error) {
+    $("feed-list").innerHTML = "";
     status.textContent =
       error.message || "Could not find jobs. Try again.";
   } finally {

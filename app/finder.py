@@ -47,6 +47,7 @@ class FinderJob:
     date: str = ""
     snippet: str = ""
     description: str = ""
+    tags: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -214,6 +215,19 @@ def _relevance(job: FinderJob, terms: set[str]) -> int:
         ]
     ).lower()
     return sum(1 for term in terms if term_matches(haystack, term))
+
+
+def _tags_for(job: FinderJob, skills: list[str]) -> list[str]:
+    haystack = " ".join(
+        [
+            job.title,
+            job.company,
+            job.location,
+            job.snippet,
+            job.description[:800],
+        ]
+    )
+    return [skill for skill in skills if term_matches(haystack, skill)][:5]
 
 
 def search_himalayas(
@@ -475,8 +489,11 @@ def search_jobs(
         seen_urls.add(key)
         unique.append(job)
     terms = _query_terms(queries)
+    for job in unique:
+        job.tags = _tags_for(job, profile.skills)
     unique.sort(
-        key=lambda job: (_relevance(job, terms), job.date), reverse=True
+        key=lambda job: (len(job.tags), _relevance(job, terms), job.date),
+        reverse=True,
     )
     limit = max(1, min(int(max_results or 30), 60))
     return FinderResult(
