@@ -570,7 +570,7 @@ function renderFeed() {
   if (!data) return;
   const count = data.items.length;
   $("feed-meta").textContent = state.feedIsFinder
-    ? `API finder · best matches first · ${count} links`
+    ? `API finder · best matches first · not scored yet · ${count} links`
     : data.date
       ? `Latest run: ${data.date} · ${count} links`
       : "No hunter run found.";
@@ -581,7 +581,7 @@ function renderFeed() {
     return;
   }
   const scores = feedScores();
-  const only7 = $("feed-7").checked;
+  const only7 = $("feed-7").checked && !state.feedIsFinder;
   const items = data.items.filter((item) => {
     if (!only7) return true;
     return (scores[item.url]?.score ?? -1) >= 7;
@@ -666,10 +666,11 @@ async function loadFinder() {
         : "No API jobs found for this CV yet. Upload a PDF with clear skills, or try again later.",
     };
     state.feedIsFinder = true;
+    $("feed-7").checked = false;
     const failed = Object.keys(data.errors || {});
-    status.textContent = failed.length
-      ? `Some sources failed: ${failed.join(", ")}`
-      : "API finder ready.";
+    status.textContent = `${(data.items || []).length} jobs found. Check a job to score it.${
+      failed.length ? ` Some sources failed: ${failed.join(", ")}.` : ""
+    }`;
     renderFeed();
   } catch (error) {
     $("feed-list").innerHTML = "";
@@ -815,7 +816,11 @@ function init() {
   $("nav-jobs").addEventListener("click", () => {
     show("feed-view");
     syncFinderCv();
-    loadFeed();
+    if (state.feedIsFinder && state.feed && state.feed.items.length) {
+      renderFeed();
+    } else {
+      loadFeed();
+    }
   });
   $("feed-refresh").addEventListener("click", loadFeed);
   $("finder-button").addEventListener("click", loadFinder);
