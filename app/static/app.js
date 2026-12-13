@@ -608,7 +608,12 @@ function checkFit(index) {
   $("jd-text").value = body ? `${item.title}\n\n${body}` : item.title;
   $("company").value = item.company || "";
   $("role").value = item.title;
-  setMode("text");
+  if (state.cvFile) {
+    setMode("file");
+  } else {
+    setMode("text");
+  }
+  syncFinderCv();
   clearErrors();
   show("input-view");
   $("jd-text").focus();
