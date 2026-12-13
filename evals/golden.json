@@ -1,0 +1,285 @@
+{
+  "window": 5,
+  "cv": "Sample Candidate\nFull-Stack AI Engineer\nCore skills: Python, TypeScript, React, Node.js, NestJS, PostgreSQL, Docker, RAG, LLM, Computer Vision, Object detection, Evals, Git, Linux.\nExperience\n2024 - 2026\nShipped a custom web application to production with React and TypeScript.\nBuilt a bilingual RAG service with evals and LLM-as-judge.\nServed local LLMs with vLLM and Docker.\nBuilt RESTful APIs with NestJS and PostgreSQL.",
+  "pairs": [
+    {
+      "name": "lumen-fullstack-ai",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Lumen Labs is hiring a Full-Stack AI Engineer. Requirements: production web apps, strong backend, LLM features, evals, Docker.",
+      "requirements": {
+        "Shipping production web applications": [["production"], ["web application"]],
+        "Strong backend skills": [["NestJS"], ["PostgreSQL"], ["RESTful APIs"]],
+        "Hands-on LLM features": [["LLM", "RAG"]],
+        "Evaluation and testing practices": [["Evals", "testing"]],
+        "Docker": [["Docker"]]
+      }
+    },
+    {
+      "name": "northstar-ai-platform",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Northstar is hiring an AI Platform Engineer. Requirements: LLM and RAG systems, Python, PostgreSQL, Docker, evaluation.",
+      "requirements": {
+        "LLM and RAG systems": [["LLM", "RAG"]],
+        "Python": [["Python"]],
+        "PostgreSQL": [["PostgreSQL"]],
+        "Docker": [["Docker"]],
+        "Evaluation": [["Evals", "golden sets"]]
+      }
+    },
+    {
+      "name": "harbor-web-app",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Harbor is hiring a Web App Full-Stack Engineer. Requirements: production web app, NestJS, React, TypeScript, PostgreSQL, testing.",
+      "requirements": {
+        "Production web app": [["production"], ["web application"]],
+        "NestJS": [["NestJS"]],
+        "React": [["React"]],
+        "TypeScript": [["TypeScript"]],
+        "PostgreSQL": [["PostgreSQL"]]
+      }
+    },
+    {
+      "name": "cedar-ai-product",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Cedar is hiring an AI Product Engineer. Requirements: Python, LLM, RAG, evals, React.",
+      "requirements": {
+        "Python": [["Python"]],
+        "LLM": [["LLM"]],
+        "RAG": [["RAG"]],
+        "Evals": [["Evals"]],
+        "React": [["React"]]
+      }
+    },
+    {
+      "name": "atlas-backend",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Atlas is hiring a Backend Engineer. Requirements: NestJS backend, PostgreSQL, REST APIs, Python, Docker.",
+      "requirements": {
+        "Backend services": [["NestJS"], ["PostgreSQL"], ["RESTful APIs"]],
+        "Python": [["Python"]],
+        "Docker": [["Docker"]],
+        "Production": [["production"]],
+        "REST APIs": [["RESTful APIs"]]
+      }
+    },
+    {
+      "name": "signal-computer-vision",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Signal is hiring a Computer Vision Engineer. Requirements: Python, computer vision, object detection, LLM or RAG.",
+      "requirements": {
+        "Python": [["Python"]],
+        "Computer vision": [["Computer Vision"]],
+        "Object detection": [["Object detection"]],
+        "LLM": [["LLM"]],
+        "RAG": [["RAG"]]
+      }
+    },
+    {
+      "name": "beacon-fullstack",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Beacon is hiring a Full-Stack Developer. Requirements: TypeScript, React, Node.js, PostgreSQL, Git.",
+      "requirements": {
+        "TypeScript": [["TypeScript"]],
+        "React": [["React"]],
+        "Node.js": [["Node.js"]],
+        "PostgreSQL": [["PostgreSQL"]],
+        "Git": [["Git"]]
+      }
+    },
+    {
+      "name": "orchid-ai-automation",
+      "expected_band": "fit",
+      "min_score": 7,
+      "max_score": 10,
+      "jd": "Orchid is hiring an AI Automation Engineer. Requirements: Python, LLM, RAG, Docker, production.",
+      "requirements": {
+        "Python": [["Python"]],
+        "LLM": [["LLM"]],
+        "RAG": [["RAG"]],
+        "Docker": [["Docker"]],
+        "Production": [["production"]]
+      }
+    },
+    {
+      "name": "vertex-senior-devops",
+      "expected_band": "stretch",
+      "min_score": 4,
+      "max_score": 6,
+      "jd": "Vertex is hiring a Senior DevOps Engineer. Requirements: Docker, Linux, Terraform, AWS, Kubernetes.",
+      "requirements": {
+        "Docker": [["Docker"]],
+        "Linux": [["Linux"]],
+        "Terraform": [["Terraform"]],
+        "AWS": [["AWS"]],
+        "Kubernetes": [["Kubernetes"]]
+      }
+    },
+    {
+      "name": "meridian-data-scientist",
+      "expected_band": "stretch",
+      "min_score": 4,
+      "max_score": 6,
+      "jd": "Meridian is hiring a Data Scientist. Requirements: Python, SQL, pandas, statistics, machine learning.",
+      "requirements": {
+        "Python": [["Python"]],
+        "SQL": [["SQL", "PostgreSQL"]],
+        "Dataframes": [["pandas", "NumPy"]],
+        "Statistics": [["statistics"]],
+        "Machine learning": [["machine learning", "scikit-learn"]]
+      }
+    },
+    {
+      "name": "summit-senior-backend",
+      "expected_band": "stretch",
+      "min_score": 4,
+      "max_score": 6,
+      "jd": "Summit is hiring a Senior Backend Engineer. Requirements: Go, Kubernetes, PostgreSQL, Docker, gRPC.",
+      "requirements": {
+        "Go": [["Go"]],
+        "Kubernetes": [["Kubernetes"]],
+        "PostgreSQL": [["PostgreSQL"]],
+        "Docker": [["Docker"]],
+        "gRPC": [["gRPC"]]
+      }
+    },
+    {
+      "name": "accounting-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Accounting role. Requirements: financial reporting and IFRS, CPA, monthly close and tax compliance, advanced Excel and ERP, lead a team of accountants.",
+      "requirements": {
+        "Financial reporting and IFRS": [["IFRS", "financial reporting"]],
+        "CPA certification": [["CPA"]],
+        "Monthly close and tax compliance": [["monthly close", "tax compliance"]],
+        "Advanced Excel and ERP": [["advanced Excel", "ERP"]],
+        "Lead a team of accountants": [["accountants"]]
+      }
+    },
+    {
+      "name": "nursing-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Nursing role. Requirements: patient care, BLS or ACLS, EMR, RN license.",
+      "requirements": {
+        "Patient care": [["patient care"]],
+        "BLS or ACLS": [["BLS", "ACLS"]],
+        "EMR": [["EMR", "Epic"]],
+        "RN license": [["RN license", "registered nurse"]]
+      }
+    },
+    {
+      "name": "mechanical-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Mechanical engineering role. Requirements: SolidWorks, CAD, FEA, thermodynamics, manufacturing.",
+      "requirements": {
+        "SolidWorks": [["SolidWorks"]],
+        "CAD": [["CAD"]],
+        "FEA": [["FEA", "finite element"]],
+        "Thermodynamics": [["thermodynamics"]],
+        "Manufacturing": [["manufacturing"]]
+      }
+    },
+    {
+      "name": "sales-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Sales role. Requirements: quota, CRM, cold calls, negotiation, sales.",
+      "requirements": {
+        "Quota": [["quota"]],
+        "CRM": [["CRM"]],
+        "Cold calls": [["cold calls"]],
+        "Negotiation": [["negotiation"]],
+        "Sales": [["sales"]]
+      }
+    },
+    {
+      "name": "civil-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Civil engineering role. Requirements: AutoCAD, structural analysis, site inspection, concrete, construction.",
+      "requirements": {
+        "AutoCAD": [["AutoCAD"]],
+        "Structural analysis": [["structural analysis"]],
+        "Site inspection": [["site inspection"]],
+        "Concrete": [["concrete"]],
+        "Construction": [["construction"]]
+      }
+    },
+    {
+      "name": "product-manager-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Product manager role. Requirements: roadmap, user research, stakeholder management, pricing, product strategy.",
+      "requirements": {
+        "Roadmap": [["roadmap"]],
+        "User research": [["user research"]],
+        "Stakeholders": [["stakeholder management"]],
+        "Pricing": [["pricing"]],
+        "Product strategy": [["product strategy"]]
+      }
+    },
+    {
+      "name": "cybersecurity-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Cybersecurity role. Requirements: SIEM, incident response, penetration testing, CISSP, firewall.",
+      "requirements": {
+        "SIEM": [["SIEM"]],
+        "Incident response": [["incident response"]],
+        "Penetration testing": [["penetration testing"]],
+        "CISSP": [["CISSP"]],
+        "Firewall": [["firewall"]]
+      }
+    },
+    {
+      "name": "game-dev-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "Game developer role. Requirements: Unity, C#, shaders, game physics, gameplay.",
+      "requirements": {
+        "Unity": [["Unity"]],
+        "C#": [["C#"]],
+        "Shaders": [["shaders"]],
+        "Game physics": [["game physics"]],
+        "Gameplay": [["gameplay"]]
+      }
+    },
+    {
+      "name": "hr-recruiter-no-fit",
+      "expected_band": "no-fit",
+      "min_score": 0,
+      "max_score": 3,
+      "jd": "HR recruiter role. Requirements: sourcing, interviewing, HRIS, employer branding, recruiting.",
+      "requirements": {
+        "Sourcing": [["sourcing"]],
+        "Interviewing": [["interviewing"]],
+        "HRIS": [["HRIS"]],
+        "Employer branding": [["employer branding"]],
+        "Recruiting": [["recruiting"]]
+      }
+    }
+  ]
+}

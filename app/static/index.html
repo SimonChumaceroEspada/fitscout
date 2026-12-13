@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Check what your CV can prove against a job post. Score, evidence, gaps and a draft in one page.">
+  <title>FitScout - proof-first job fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=8">
+  <script src="/static/app.js?v=8" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <a class="brand" href="/">FITSCOUT</a>
+    <p class="tagline">Proof, not vibes.</p>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-link is-active" id="nav-check" type="button">Check a job</button>
+      <button class="nav-link" id="nav-jobs" type="button">Jobs for you</button>
+    </nav>
+    <button class="ghost" id="new-analysis-top" type="button" hidden>New analysis</button>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="input-view" class="view" aria-labelledby="input-title">
+      <div class="hero">
+        <p class="eyebrow">Fit report</p>
+        <h1 id="input-title">Find the proof before you apply.</h1>
+        <p class="lede">Paste a job description and add your CV. FitScout checks what the CV can prove, line by line. It shows the score, the evidence, the gaps and a draft.</p>
+        <p class="method">Exact word-boundary checks in a 5-line window. Partial evidence shows as needs review and does not count.</p>
+      </div>
+      <form id="analyze-form" novalidate>
+        <div class="input-grid">
+          <fieldset class="panel">
+            <legend class="panel-legend"><span class="num">01</span> Your CV</legend>
+            <div class="segmented" role="tablist" aria-label="CV input mode">
+              <button type="button" class="seg is-active" id="mode-file" role="tab" aria-selected="true" aria-controls="cv-file-panel">Upload PDF</button>
+              <button type="button" class="seg" id="mode-text" role="tab" aria-selected="false" aria-controls="cv-text-panel">Paste text</button>
+            </div>
+            <div id="cv-file-panel" role="tabpanel" aria-labelledby="mode-file">
+              <label class="drop" id="cv-drop" for="cv-file">
+                <span class="drop-check" id="cv-drop-check" hidden aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 12 12" fill="none"><path d="M2 6.5L4.5 9L10 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="drop-title" id="cv-drop-title">Drop a PDF here</span>
+                <span class="drop-sub" id="cv-drop-sub">or choose a file. Max 5 MB.</span>
+                <span class="drop-file" id="cv-drop-file" hidden></span>
+                <input class="sr-only" id="cv-file" name="cv_file" type="file" accept="application/pdf,.pdf">
+              </label>
+              <p class="file-note" id="cv-file-name" hidden></p>
+              <button type="button" class="text-button" id="cv-file-clear" hidden>Remove file</button>
+            </div>
+            <div id="cv-text-panel" role="tabpanel" aria-labelledby="mode-text" hidden>
+              <label class="sr-only" for="cv-text">CV text</label>
+              <textarea id="cv-text" name="cv_text" rows="9" placeholder="Paste your CV text here. Include your skills and the work you shipped."></textarea>
+            </div>
+            <p class="field-error" id="cv-error" role="alert"></p>
+          </fieldset>
+          <fieldset class="panel">
+            <legend class="panel-legend"><span class="num">02</span> The job</legend>
+            <label class="sr-only" for="jd-text">Job description</label>
+            <textarea id="jd-text" name="jd_text" rows="9" placeholder="Paste the job description. FitScout removes perks and benefits before scoring." required></textarea>
+            <div class="field-row">
+              <label class="field"><span>Company <em>optional</em></span><input id="company" name="company" type="text" maxlength="200" placeholder="e.g. Niuro"></label>
+              <label class="field"><span>Role <em>optional</em></span><input id="role" name="role" type="text" maxlength="200" placeholder="e.g. Web App Full-Stack Engineer"></label>
+            </div>
+            <p class="field-error" id="jd-error" role="alert"></p>
+          </fieldset>
+        </div>
+        <div class="actions">
+          <button class="primary" id="analyze-button" type="submit">Analyze fit</button>
+          <button class="text-button" id="sample-button" type="button">Try a sample</button>
+          <p class="privacy">Your CV is sent to the parser to build the report. Nothing is stored.</p>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+    </section>
+    <section id="progress-view" class="view" aria-labelledby="progress-title" hidden>
+      <div class="progress-head">
+        <p class="eyebrow">In progress</p>
+        <h1 id="progress-title">Reading the proof.</h1>
+        <p class="lede">Live steps from the parser and the matcher. No fake timers.</p>
+      </div>
+      <ol class="steps large" id="progress-steps"></ol>
+      <p class="progress-status" id="progress-status" role="status" aria-live="polite"></p>
+      <p class="method" id="progress-note">This usually takes 5 to 20 seconds. The first run may load the embedding model.</p>
+    </section>
+    <section id="report-view" class="view" aria-labelledby="report-title" hidden>
+      <div class="report-top">
+        <div>
+          <p class="eyebrow">Fit report</p>
+          <h1 class="report-title" id="report-title">Fit report</h1>
+          <p class="report-sub" id="report-sub"></p>
+        </div>
+        <div class="report-actions">
+          <button class="ghost" id="copy-outreach-top" type="button">Copy draft</button>
+          <button class="ghost" id="new-analysis" type="button">New analysis</button>
+        </div>
+      </div>
+      <div class="report-hero">
+        <div class="report-hero-left">
+          <p class="eyebrow cobalt">Fit report</p>
+          <h2 class="report-company" id="report-company">Target company</h2>
+          <p class="report-role" id="report-role">Target role</p>
+          <p class="report-summary" id="report-summary"></p>
+        </div>
+        <div class="report-hero-right">
+          <div class="score" id="report-score">0<span class="score-den">/10</span></div>
+          <p class="band" id="report-band">Not a fit</p>
+          <p class="coverage" id="report-coverage"></p>
+          <div class="score-bar" aria-hidden="true"><div class="fill" id="score-bar-fill"></div></div>
+        </div>
+      </div>
+      <ol class="steps compact" id="report-steps" aria-label="Analysis steps"></ol>
+      <p class="report-note" id="report-note" hidden></p>
+      <div class="report-grid">
+        <section class="evidence" aria-labelledby="evidence-title">
+          <div class="section-head"><h3 id="evidence-title">Evidence</h3><p id="evidence-count"></p></div>
+          <div id="evidence-list"></div>
+        </section>
+        <aside class="report-side">
+          <section class="side-block"><h3>CV snapshot</h3><p class="side-big" id="skills-count"></p><div class="chips" id="skills-list"></div><p class="years" id="years-list"></p></section>
+          <section class="side-block"><h3>Provider</h3><div class="badges" id="badge-list"></div></section>
+          <section class="side-block" id="outreach-block"><div class="section-head"><h3>Outreach draft</h3><button class="text-button" id="copy-outreach" type="button">Copy</button></div><p class="outreach" id="outreach-text"></p></section>
+          <section class="side-block" id="bullets-block"><h3>Tailored bullets</h3><ul class="bullets" id="bullets-list"></ul></section>
+        </aside>
+      </div>
+      <div class="report-footer">
+        <p>Method: exact word-boundary checks in a 5-line window. Embeddings only retrieve candidates. Partial matches do not count.</p>
+        <p id="report-footer-meta"></p>
+      </div>
+    </section>
+    <section id="feed-view" class="view" aria-labelledby="feed-title" hidden>
+      <div class="hero">
+        <p class="eyebrow">Jobs for you</p>
+        <h1 id="feed-title">Find work that fits your CV.</h1>
+        <p class="lede">Step 1: upload your CV here. Step 2: find jobs from free APIs. Step 3: check the fit. The finder reads your headline and skills.</p>
+      </div>
+      <div class="panel studio">
+        <div class="studio-head">
+          <p class="studio-legend"><span class="num">01</span> Your CV</p>
+          <span class="cv-badge" id="finder-cv-badge">No CV yet</span>
+        </div>
+        <label class="drop studio-drop" id="finder-drop" for="finder-file">
+          <span class="drop-title" id="finder-drop-title">Drop a PDF here</span>
+          <span class="drop-sub">or choose a file. Max 5 MB. Pasted CV text from Check a job also works.</span>
+          <span class="drop-file" id="finder-drop-file" hidden></span>
+          <input class="sr-only" id="finder-file" type="file" accept="application/pdf,.pdf">
+        </label>
+        <p class="file-note" id="finder-cv-status" hidden></p>
+        <div class="studio-controls">
+          <button class="primary" id="finder-button" type="button">Find jobs from my CV</button>
+          <button class="text-button" id="finder-sample" type="button">Use sample CV</button>
+          <p class="studio-note">Free APIs only. No new scraper in FitScout.</p>
+        </div>
+        <p class="method" id="finder-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="feed-tools">
+        <p class="studio-legend">Results</p>
+        <p class="method feed-meta-line" id="feed-meta"></p>
+        <label class="check"><input id="feed-7" type="checkbox"> Keep fit 7+ only</label>
+        <button class="ghost" id="feed-refresh" type="button">Refresh hunter</button>
+      </div>
+      <p class="feed-empty" id="feed-empty" hidden></p>
+      <div class="feed-list" id="feed-list"></div>
+    </section>
+    <section id="error-view" class="view" aria-labelledby="error-title" hidden>
+      <p class="eyebrow">Problem</p>
+      <h1 id="error-title">We could not finish that report.</h1>
+      <p class="lede" id="error-message"></p>
+      <button class="primary" id="error-retry" type="button">Try again</button>
+    </section>
+  </main>
+  <footer class="footer wrap"><p>FitScout. No invented years, employers or stacks.</p></footer>
+  <noscript><p class="wrap">FitScout needs JavaScript to run.</p></noscript>
+</body>
+</html>

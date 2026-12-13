@@ -1,0 +1,88 @@
+# FitScout
+
+FitScout checks what a CV can prove against a job post. It returns a /10 score, the exact evidence lines, the gaps, a short outreach draft, and the parser and scorer used.
+
+## Problem
+
+People apply to jobs blindly. A generic match score does not show if the CV proves the requirements. FitScout shows the proof.
+
+## What it does
+
+- Upload a PDF or paste the CV.
+- Paste the job description (JD) and optional company and role.
+- See real progress: upload, parse, match, report, done.
+- Read the score, evidence, needs review, gaps, CV snapshot, outreach draft and tailored bullets.
+- See the provider: Groq model or offline; embeddings or all-lines; judge off or model; exact scorer.
+
+## Score method
+
+The matcher splits the CV into lines. It checks every 5-line window with whole-word matches. A requirement is covered only when all its term groups appear in the same window. If the words exist somewhere but not together, it is partial (parcial): it shows as needs review and does not count. Coverage (cobertura) is covered requirements divided by total. The embeddings only retrieve candidate lines; the exact match is the verdict.
+
+The parser is an LLM or the offline fallback. The scorer is exact. The optional judge only checks partial evidence and is off by default.
+
+## Calibration
+
+- 5 real pairs: Niuro 8/10 fit, Clearpoint 9/10 fit, DualEntry 8/10 fit, CrostAI 4/10 stretch, accounting 0/10 no-fit.
+- 20 golden pairs (conjunto de oro): 8 fit at 10/10, 3 stretch at 4/10, 9 no-fit at 0/10. All pass.
+- Run `python evals/judge.py` for the 20 pairs or `python evals/judge.py --real` for the 5 PDF pairs.
+
+## Quick start
+
+1. Copy `.env.example` to `.env` and set `GROQ_API_KEY`. Without a key the app uses the offline parser and shows the offline badge.
+2. Run `docker compose up` and open http://localhost:8000/.
+3. Or run locally: `.venv/Scripts/python -m uvicorn app.main:app --port 8000`.
+
+The first request loads the embedding model (bge-small-en-v1.5). Set `USE_EMBEDDINGS=0` to disable it for fast tests.
+
+## API
+
+- `GET /health`
+- `POST /analyze` JSON: `cv_text`, `jd_text`, `company`, `role`.
+- `POST /analyze/jobs` form: CV text or PDF, JD, company, role. Returns a job id.
+- `GET /analyze/jobs/{id}`: real steps and the report.
+- `GET /feed`: hunter links from the daily files.
+- `POST /finder/jobs` form: CV text or PDF, country, worldwide, max results. Returns API jobs adapted from the CV.
+- `GET /`: the one-page UI.
+
+## Hunter feed
+
+The app reads `D:/Hermes/Job1/career-ops-nuevo/data/xray-auto-*.md` and the real hunter folder `fuentes`. Set `XRAY_DIR` and `XRAY_FUENTES_DIR` to change the paths. If no file or no items, the feed says "hunter had no results today" and never crashes. The feed links are scored with the same job API; the 7+ filter uses the scores saved in the browser.
+
+The API finder is separate. It builds search queries from the CV headline, skills, and frequent terms, then reads free APIs. Current providers are Himalayas, Remotive, RemoteOK, and GetOnBoard. It normalizes and deduplicates results. Snippet-only results are pre-checks; paste the full JD for a real score.
+
+## Privacy
+
+The CV is sent to Groq for parsing. The report and the job are kept in memory for one hour, not in a database. The app does not write the CV to disk. Do not send CV text to Google's free tier: it uses inputs to improve products.
+
+## Stack
+
+FastAPI, pgvector, FastEmbed bge-small-en-v1.5, Groq `openai/gpt-oss-120b`, Docker, GitHub Actions.
+
+## What broke
+
+- Groq free tier 8K TPM: the app tries `openai/gpt-oss-20b`, then the offline parser.
+- The first parser was too literal and included soft skills: the parser now sees the CV, uses CV terms, and drops soft skills and perks.
+- Pure embeddings scored 5/5 for fit and stretch: embeddings are only candidates; the exact 5-line window scores.
+- The static JS was cached and the spinner reset: the page is no-store, the CSS and JS are versioned, and the progress list rebuilds only when the step changes.
+- The hunter can fail or return only errors: the feed shows the empty state.
+- The CV upload was easy to miss: the drop zone now shows "PDF attached", the file name, size, check and "CV ready to analyze".
+- Generated text uses an allowlist (lista permitida) of CV or JD words; partial evidence does not count.
+
+## Limits
+
+- The feed links need the full JD for a real score; the row title is a pre-check.
+- The score is exact term proof, not a measure of seniority or domain depth.
+- The free Groq tier is rate limited. The offline parser is a fallback, not a replacement.
+
+## Status
+
+- Core app and hunter feed: done.
+- API finder from CV: done.
+- 20-pair gate and CI: done.
+- Docker run: done, verified at http://localhost:8000/ and on EC2.
+- AWS deploy: done for demo on EC2 over HTTP; domain and HTTPS pending.
+- 90s demo: script ready; video pending.
+
+## Tests
+
+`pytest` covers the API, jobs, feed, report copy and the 20-pair gate. CI runs `pytest` and `python evals/judge.py`.
