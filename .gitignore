@@ -42,5 +42,13 @@ demo-video/fitscout-hf/assets/raw/
 demo-video/fitscout-hf/assets/clips/
 demo-video/fitscout-hf/assets/audio-en/
 demo-video/fitscout-hf/assets/audio-es/
+demo-video/fitscout-hf/assets/audio-*-orig/
 demo-video/fitscout-demo-en.mp4
 demo-video/fitscout-demo-es.mp4
+demo-video/fitscout-demo-v2-en.mp4
+demo-video/fitscout-demo-v2-es.mp4
+demo-video/SCRIPT-EN.txt
+demo-video/SCRIPT-ES.txt
+demo-video/SCRIPT-V2-EN.txt
+demo-video/SCRIPT-V2-ES.txt
+demo-video/make_demo.py

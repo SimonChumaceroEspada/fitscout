@@ -1,0 +1,28 @@
+FitScout demo v3 (ES) voice=es-MX-DaliaNeural rate=-5%
+
+00. title
+Narration: Postularse a ciegas es el problema. Un puntaje genérico no muestra qué prueba tu CV. FitScout verifica la prueba, línea por línea.
+
+01. clip
+Narration: Pegas el aviso, agregas tu CV en PDF o como texto, y presionas Analyze fit. Empresa y rol son opcionales.
+
+02. clip
+Narration: O prueba el ejemplo. Un clic llena un CV real y un aviso real.
+
+03. clip
+Narration: Pasos reales, en vivo: subir, analizar, comparar, reporte, listo.
+
+04. clip
+Narration: Casi todo cubierto, un faltante claro. Cada requisito muestra sus líneas de evidencia exactas. Lo parcial queda en revisión, nunca como cubierto.
+
+05. clip
+Narration: ¿Sin empleo en vista? Empleos para ti busca en APIs gratuitas desde tu CV y elimina duplicados. Pega el aviso completo para un puntaje real.
+
+06. scoring
+Narration: Los embeddings solo buscan líneas candidatas. El veredicto es exacto: palabra completa en una ventana de cinco líneas. Las palabras deben estar juntas, o no cuentan.
+
+07. calibration
+Narration: Calibrado, no adivinado. Veinte pares dorados: ocho compatibles en diez, tres intermedios en cuatro, nueve no compatibles en cero. Todos pasan.
+
+08. close
+Narration: FitScout. Prueba, no vibraciones. En vivo en fitscout-simon punto duckdns punto org.

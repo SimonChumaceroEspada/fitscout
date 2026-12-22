@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#F7F5F1;font-family:Arial,Helvetica,sans-serif}
+#root{position:relative;width:1280px;height:720px;background:#F7F5F1}
+.clip{position:absolute}
+.scene{inset:0}
+.kick{color:#1d42dc;font-size:21px;font-weight:700;letter-spacing:.22em}
+.big{font-size:76px;font-weight:700;color:#11141b;letter-spacing:-.01em;margin-top:14px}
+.big .w{display:inline-block}
+.sub{font-size:27px;color:#6a707c;margin-top:18px}
+.bar{width:340px;height:10px;background:#e3ded2;border-radius:99px;margin-top:30px;overflow:hidden}
+.barfill{height:100%;width:100%;background:#1d42dc;transform-origin:left center;border-radius:99px}
+.scorecard{background:#fff;border:2px solid #ded8cd;border-radius:20px;padding:26px 34px;text-align:center;width:300px}
+.scorecard .num{display:inline-block;font-size:92px;font-weight:700;color:#1d42dc;line-height:1}
+.scorecard .den{display:inline-block;font-size:34px;font-weight:700;color:#8a8f9a}
+.scorecard .fit{font-size:18px;font-weight:700;letter-spacing:.14em;color:#1d42dc;margin-top:8px}
+.cap{left:0;right:0;bottom:24px;width:max-content;max-width:1060px;margin:0 auto;background:rgba(13,18,32,.9);color:#fff;font-size:25px;font-weight:600;padding:13px 28px;border-radius:999px;text-align:center;z-index:50}
+.vidwrap{inset:0;overflow:hidden;background:#000}
+.vidwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.h2{font-size:42px;font-weight:700;color:#11141b}
+.boxrow{display:flex;gap:18px;margin-top:52px}
+.box{background:#fff;border:2px solid #ded8cd;border-radius:16px;padding:30px 18px;width:330px;text-align:center}
+.box .bt{font-size:27px;font-weight:700;color:#11141b}
+.box .bs{font-size:20px;color:#6a707c;margin-top:8px}
+.arrow{align-self:center;font-size:30px;color:#8a8f9a;font-weight:700}
+.pillrow{display:flex;gap:18px;margin-top:36px}
+.pill{border-radius:16px;padding:24px;width:340px;text-align:center}
+.pill .pt{font-size:26px;font-weight:700}
+.pill .ps{font-size:19px;margin-top:6px}
+.pill.blue{background:#1d42dc;color:#fff}
+.pill.amber{background:#d9a020;color:#11141b}
+.pill.grey{background:#e4e0d7;color:#11141b}
+.note{font-size:22px;color:#6a707c;margin-top:34px;text-align:center}
+.cardrow{display:flex;gap:28px;margin-top:40px}
+.card{background:#fff;border:2px solid #ded8cd;border-radius:18px;width:380px;padding:28px;text-align:center;overflow:hidden}
+.card .accent{height:10px;border-radius:99px;margin:-6px -6px 18px}
+.card .num{font-size:84px;font-weight:700;line-height:1}
+.card .lab{font-size:24px;font-weight:700;color:#11141b;margin-top:10px}
+.card .sc{font-size:21px;color:#6a707c;margin-top:6px}
+.card .track{height:9px;background:#e7e2d6;border-radius:99px;margin-top:18px;overflow:hidden}
+.card .fill{height:100%;width:100%;transform-origin:left center;border-radius:99px}
+.blue{background:#1d42dc}.amber{background:#d9a020}.grey{background:#9a9daa}
+.foot{font-size:23px;color:#6a707c;margin-top:36px;text-align:center}
+.closebg{background:#0d1530}
+.urlpill{display:inline-block;background:#1d42dc;color:#fff;font-size:31px;font-weight:700;padding:18px 34px;border-radius:14px;margin-top:30px}
+.stack{font-size:21px;color:#96a3c4;margin-top:26px}
+.blob{position:absolute;border-radius:50%;background:rgba(29,66,220,.17)}
+.blob2{position:absolute;border-radius:50%;background:rgba(217,160,32,.20)}
+#prog{position:absolute;left:0;top:0;width:1280px;height:6px;z-index:60;background:rgba(13,18,32,.08)}
+#progfill{height:100%;width:100%;background:#1d42dc;transform-origin:left center}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="76.980" data-width="1280" data-height="720" data-fps="30">
+<div id="prog"><div id="progfill"></div></div>
+
+<div class="scene clip" id="s0" data-start="0.000" data-duration="9.680" data-track-index="1">
+  <div class="blob" id="a-b1" style="width:420px;height:420px;left:-120px;top:-140px"></div>
+  <div class="blob2" id="a-b2" style="width:300px;height:300px;right:-80px;bottom:-120px"></div>
+  <div id="a-left" style="position:absolute;left:80px;top:150px">
+    <div class="kick" id="a-kick">FITSCOUT</div>
+    <h1 class="big"><span class="w">Proof,</span> <span class="w">not</span> <span class="w">vibes.</span></h1>
+    <p class="sub" id="a-sub">What your CV can prove, line by line.</p>
+    <div class="bar"><div class="barfill" id="a-bar"></div></div>
+  </div>
+  <div class="scorecard" id="a-card" style="position:absolute;right:80px;top:190px">
+    <span class="num" id="a-num">0</span><span class="den">/10</span>
+    <div class="fit">STRONG FIT</div>
+  </div>
+</div><audio class="clip" id="au0" src="assets/audio-en/s0.mp3" data-start="0.000" data-duration="9.680" data-track-index="3"></audio><div class="clip cap" id="cap0" data-start="0.000" data-duration="9.680" data-track-index="2">Blind applying hides the proof.</div><div class="clip vidwrap" id="w1" data-start="9.680" data-duration="8.490" data-track-index="0"><video id="v1" src="assets/raw/home.mp4" muted playsinline data-start="9.680" data-duration="8.490" data-media-start="1.00" data-playback-rate="0.895"></video></div><audio class="clip" id="au1" src="assets/audio-en/s1.mp3" data-start="9.680" data-duration="8.490" data-track-index="3"></audio><div class="clip cap" id="cap1" data-start="9.680" data-duration="8.490" data-track-index="2">Paste the JD · Add your CV · Analyze fit</div><div class="clip vidwrap" id="w2" data-start="18.170" data-duration="5.770" data-track-index="0"><video id="v2" src="assets/raw/sample.mp4" muted playsinline data-start="18.170" data-duration="5.770" data-media-start="2.20" data-playback-rate="1.255"></video></div><audio class="clip" id="au2" src="assets/audio-en/s2.mp3" data-start="18.170" data-duration="5.770" data-track-index="3"></audio><div class="clip cap" id="cap2" data-start="18.170" data-duration="5.770" data-track-index="2">One click fills the sample</div><div class="clip vidwrap" id="w3" data-start="23.940" data-duration="5.470" data-track-index="0"><video id="v3" src="assets/raw/analyze.mp4" muted playsinline data-start="23.940" data-duration="5.470" data-media-start="4.80" data-playback-rate="0.768"></video></div><audio class="clip" id="au3" src="assets/audio-en/s3.mp3" data-start="23.940" data-duration="5.470" data-track-index="3"></audio><div class="clip cap" id="cap3" data-start="23.940" data-duration="5.470" data-track-index="2">Real steps, not a timer</div><div class="clip vidwrap" id="w4" data-start="29.410" data-duration="10.500" data-track-index="0"><video id="v4" src="assets/clips/analyze-s4-pad.mp4" muted playsinline data-start="29.410" data-duration="10.500" data-media-start="8.40" data-playback-rate="0.450"></video></div><audio class="clip" id="au4" src="assets/audio-en/s4.mp3" data-start="29.410" data-duration="10.500" data-track-index="3"></audio><div class="clip cap" id="cap4" data-start="29.410" data-duration="10.500" data-track-index="2">Evidence for every requirement</div><div class="clip vidwrap" id="w5" data-start="39.910" data-duration="9.710" data-track-index="0"><video id="v5" src="assets/raw/jobs.mp4" muted playsinline data-start="39.910" data-duration="9.710" data-media-start="5.00" data-playback-rate="0.960"></video></div><audio class="clip" id="au5" src="assets/audio-en/s5.mp3" data-start="39.910" data-duration="9.710" data-track-index="3"></audio><div class="clip cap" id="cap5" data-start="39.910" data-duration="9.710" data-track-index="2">Jobs for you, from free APIs</div>
+<div class="scene clip" id="s6" data-start="49.620" data-duration="10.730" data-track-index="1">
+  <div class="blob" id="g-b1" style="width:380px;height:380px;right:-100px;top:-120px"></div>
+  <div class="blob2" id="g-b2" style="width:280px;height:280px;left:-90px;bottom:-110px"></div>
+  <div id="g-inner" style="position:absolute;left:66px;top:110px"><div class="h2" id="g-h">Exact scoring</div>
+  <div class="boxrow" id="g-boxes"><div class="box b0"><div class="bt">CV lines</div><div class="bs">Split by line</div></div><div class="arrow ar0">→</div><div class="box b1"><div class="bt">5-line window</div><div class="bs">Whole-word checks</div></div><div class="arrow ar1">→</div><div class="box b2"><div class="bt">All groups together?</div><div class="bs">In the same window</div></div></div>
+  <div class="pillrow" id="g-pills"><div class="pill blue p0"><div class="pt">COVERED</div><div class="ps">Counts toward score</div></div><div class="pill amber p1"><div class="pt">PARTIAL</div><div class="ps">Needs review · 0 points</div></div><div class="pill grey p2"><div class="pt">GAP</div><div class="ps">Missing terms listed</div></div></div>
+  <p class="note" id="g-note">Embeddings retrieve candidate lines only. The exact check is the verdict.</p></div>
+</div><audio class="clip" id="au6" src="assets/audio-en/s6.mp3" data-start="49.620" data-duration="10.730" data-track-index="3"></audio><div class="clip cap" id="cap6" data-start="49.620" data-duration="10.730" data-track-index="2">Exact scoring: 5-line window</div>
+<div class="scene clip" id="s7" data-start="60.350" data-duration="9.550" data-track-index="1">
+  <div class="blob" id="h-b1" style="width:380px;height:380px;left:-110px;top:-130px"></div>
+  <div class="blob2" id="h-b2" style="width:290px;height:290px;right:-90px;bottom:-110px"></div>
+  <div id="h-inner" style="position:absolute;left:66px;top:110px"><div class="h2" id="h-h">Calibrated, not guessed</div>
+  <div class="cardrow" id="h-cards"><div class="card c0"><div class="accent blue"></div><div class="num" id="h-num0" style="color:#1d42dc">0</div><div class="lab">FIT</div><div class="sc">10/10 each</div><div class="track"><div class="fill blue" id="h-bar0"></div></div></div><div class="card c1"><div class="accent amber"></div><div class="num" id="h-num1" style="color:#d9a020">0</div><div class="lab">STRETCH</div><div class="sc">4/10 each</div><div class="track"><div class="fill amber" id="h-bar1"></div></div></div><div class="card c2"><div class="accent grey"></div><div class="num" id="h-num2" style="color:#9a9daa">0</div><div class="lab">NO-FIT</div><div class="sc">0/10 each</div><div class="track"><div class="fill grey" id="h-bar2"></div></div></div></div>
+  <p class="foot" id="h-foot">20 golden pairs. All pass. Real PDF pairs scored 8, 9, 8, 4, 0.</p></div>
+</div><audio class="clip" id="au7" src="assets/audio-en/s7.mp3" data-start="60.350" data-duration="9.550" data-track-index="3"></audio><div class="clip cap" id="cap7" data-start="60.350" data-duration="9.550" data-track-index="2">20 golden pairs. All pass.</div>
+<div class="scene clip closebg" id="s8" data-start="69.900" data-duration="7.080" data-track-index="1">
+  <div class="blob" id="z-b1" style="width:460px;height:460px;left:-140px;top:-160px;background:rgba(66,100,255,.20)"></div>
+  <div class="blob2" id="z-b2" style="width:340px;height:340px;right:-100px;bottom:-140px;background:rgba(217,160,32,.16)"></div>
+  <div id="z-inner" style="position:absolute;left:0;right:0;top:170px;text-align:center">
+    <div class="kick" id="z-kick" style="color:#8ea6ff">FITSCOUT</div>
+    <h1 class="big" style="color:#fff"><span class="w">Proof,</span> <span class="w">not</span> <span class="w">vibes.</span></h1>
+    <p class="sub" id="z-sub" style="color:#b9c3de">Try the live demo</p>
+    <div><span class="urlpill" id="z-url">fitscout-simon.duckdns.org</span></div>
+    <p class="stack" id="z-stack">FastAPI · Groq · Embeddings · Docker · AWS EC2</p>
+    <p class="sub" id="z-thanks" style="color:#fff;font-weight:700;margin-top:34px">Thank you</p>
+  </div>
+</div><audio class="clip" id="au8" src="assets/audio-en/s8.mp3" data-start="69.900" data-duration="7.080" data-track-index="3"></audio>
+</div>
+<script>
+const tl = gsap.timeline({paused: true});
+tl.fromTo("#a-b1",{x:-60,y:0},{x:230,y:110,duration:9.680,ease:"none"},0.000);
+tl.fromTo("#a-b2",{x:50,y:30},{x:-210,y:-90,duration:9.680,ease:"none"},0.000);
+tl.to("#a-left",{y:-10,duration:9.680,ease:"sine.inOut"},0.000);
+tl.fromTo("#a-kick",{opacity:0,y:16},{opacity:1,y:0,duration:.5,ease:"power3.out"},0.000);
+tl.fromTo("#s0 .w",{opacity:0,y:44},{opacity:1,y:0,duration:.7,ease:"power3.out",stagger:.22},0.250);
+tl.fromTo("#a-card",{opacity:0,x:60},{opacity:1,x:0,duration:.8,ease:"power3.out"},1.742);
+var ac = {v:0};tl.to(ac,{v:8,duration:2.0,ease:"power2.out",onUpdate:function(){document.getElementById("a-num").textContent=Math.round(ac.v);}},2.130);
+tl.fromTo("#a-bar",{scaleX:0},{scaleX:.83,duration:2.0,ease:"power2.out"},2.130);
+tl.to("#a-card",{y:-14,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:3},4.066);
+tl.to("#a-num",{scale:1.06,duration:1.2,ease:"sine.inOut",yoyo:true,repeat:3},4.066);
+tl.fromTo("#a-sub",{opacity:0,y:20},{opacity:1,y:0,duration:.6,ease:"power2.out"},5.808);
+tl.to("#a-sub",{y:-6,duration:3.485,ease:"sine.inOut"},6.002);
+tl.fromTo("#cap0",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},0.200);
+tl.to("#cap0",{y:-6,duration:8.530,ease:"none"},0.650);
+tl.to("#cap0",{opacity:0,duration:.35,ease:"power2.in"},9.180);
+tl.fromTo("#w1",{scale:1.05,x:12,y:-8},{scale:1.13,x:-12,y:8,duration:8.490,ease:"none"},9.680);
+tl.fromTo("#cap1",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},9.880);
+tl.to("#cap1",{y:-6,duration:7.340,ease:"none"},10.330);
+tl.to("#cap1",{opacity:0,duration:.35,ease:"power2.in"},17.670);
+tl.fromTo("#w2",{scale:1.05,x:-12,y:8},{scale:1.13,x:12,y:-8,duration:5.770,ease:"none"},18.170);
+tl.fromTo("#cap2",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},18.370);
+tl.to("#cap2",{y:-6,duration:4.620,ease:"none"},18.820);
+tl.to("#cap2",{opacity:0,duration:.35,ease:"power2.in"},23.440);
+tl.fromTo("#w3",{scale:1.05,x:12,y:-8},{scale:1.13,x:-12,y:8,duration:5.470,ease:"none"},23.940);
+tl.fromTo("#cap3",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},24.140);
+tl.to("#cap3",{y:-6,duration:4.320,ease:"none"},24.590);
+tl.to("#cap3",{opacity:0,duration:.35,ease:"power2.in"},28.910);
+tl.fromTo("#w4",{scale:1.05,x:-12,y:8},{scale:1.13,x:12,y:-8,duration:10.500,ease:"none"},29.410);
+tl.fromTo("#cap4",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},29.610);
+tl.to("#cap4",{y:-6,duration:9.350,ease:"none"},30.060);
+tl.to("#cap4",{opacity:0,duration:.35,ease:"power2.in"},39.410);
+tl.fromTo("#w5",{scale:1.05,x:12,y:-8},{scale:1.13,x:-12,y:8,duration:9.710,ease:"none"},39.910);
+tl.fromTo("#cap5",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},40.110);
+tl.to("#cap5",{y:-6,duration:8.560,ease:"none"},40.560);
+tl.to("#cap5",{opacity:0,duration:.35,ease:"power2.in"},49.120);
+tl.fromTo("#g-b1",{x:60,y:0},{x:-240,y:130,duration:10.730,ease:"none"},49.620);
+tl.fromTo("#g-b2",{x:-50,y:50},{x:190,y:-110,duration:10.730,ease:"none"},49.620);
+tl.to("#g-inner",{y:-16,duration:10.730,ease:"sine.inOut"},49.620);
+tl.fromTo("#g-h",{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:"power3.out"},49.620);
+tl.fromTo("#g-boxes .b0",{opacity:0,x:-46},{opacity:1,x:0,duration:.9,ease:"power3.out"},50.478);
+tl.to("#g-boxes .b0",{y:-8,duration:1.5,ease:"sine.inOut",yoyo:true,repeat:4},51.478);
+tl.fromTo("#g-boxes .b1",{opacity:0,x:-46},{opacity:1,x:0,duration:.9,ease:"power3.out"},52.839);
+tl.to("#g-boxes .b1",{y:-8,duration:1.5,ease:"sine.inOut",yoyo:true,repeat:3},53.839);
+tl.fromTo("#g-boxes .b2",{opacity:0,x:-46},{opacity:1,x:0,duration:.9,ease:"power3.out"},55.200);
+tl.to("#g-boxes .b2",{y:-8,duration:1.5,ease:"sine.inOut",yoyo:true,repeat:1},56.200);
+tl.fromTo("#g-boxes .ar0",{opacity:0,x:-14},{opacity:1,x:0,duration:.5,ease:"power2.out"},51.659);
+tl.to("#g-boxes .ar0",{x:16,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:7},52.302);
+tl.fromTo("#g-boxes .ar1",{opacity:0,x:-14},{opacity:1,x:0,duration:.5,ease:"power2.out"},54.019);
+tl.to("#g-boxes .ar1",{x:16,duration:0.9,ease:"sine.inOut",yoyo:true,repeat:5},54.663);
+tl.fromTo("#g-pills .p0",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.7,ease:"back.out(1.7)"},56.058);
+tl.to("#g-pills .p0",{scale:1.035,duration:1.1,ease:"sine.inOut",yoyo:true,repeat:2},56.858);
+tl.fromTo("#g-pills .p1",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.7,ease:"back.out(1.7)"},56.809);
+tl.to("#g-pills .p1",{scale:1.035,duration:1.1,ease:"sine.inOut",yoyo:true,repeat:1},57.609);
+tl.fromTo("#g-pills .p2",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.7,ease:"back.out(1.7)"},57.560);
+tl.to("#g-pills .p2",{scale:1.035,duration:1.1,ease:"sine.inOut",yoyo:true,repeat:0},58.360);
+tl.fromTo("#g-note",{opacity:0,y:16},{opacity:1,y:0,duration:.6,ease:"power2.out"},58.848);
+tl.fromTo("#cap6",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},49.820);
+tl.to("#cap6",{y:-6,duration:9.580,ease:"none"},50.270);
+tl.to("#cap6",{opacity:0,duration:.35,ease:"power2.in"},59.850);
+tl.fromTo("#h-b1",{x:-40,y:20},{x:130,y:-50,duration:9.550,ease:"none"},60.350);
+tl.fromTo("#h-b2",{x:30,y:0},{x:-120,y:70,duration:9.550,ease:"none"},60.350);
+tl.to("#h-inner",{y:-8,duration:9.550,ease:"sine.inOut"},60.350);
+tl.fromTo("#h-h",{opacity:0,y:24},{opacity:1,y:0,duration:.6,ease:"power3.out"},60.350);
+tl.fromTo("#h-cards .c0",{opacity:0,y:36},{opacity:1,y:0,duration:.8,ease:"power3.out"},61.496);
+var hc0 = {v:0};tl.to(hc0,{v:8,duration:1.8,ease:"power2.out",onUpdate:function(){document.getElementById("h-num0").textContent=Math.round(hc0.v);}},61.646);
+tl.fromTo("#h-bar0",{scaleX:0},{scaleX:1.0,duration:1.8,ease:"power2.out"},61.646);
+tl.to("#h-cards .c0",{y:-6,duration:1.6,ease:"sine.inOut",yoyo:true,repeat:3},62.496);
+tl.fromTo("#h-cards .c1",{opacity:0,y:36},{opacity:1,y:0,duration:.8,ease:"power3.out"},63.788);
+var hc1 = {v:0};tl.to(hc1,{v:3,duration:1.8,ease:"power2.out",onUpdate:function(){document.getElementById("h-num1").textContent=Math.round(hc1.v);}},63.938);
+tl.fromTo("#h-bar1",{scaleX:0},{scaleX:0.4,duration:1.8,ease:"power2.out"},63.938);
+tl.to("#h-cards .c1",{y:-6,duration:1.6,ease:"sine.inOut",yoyo:true,repeat:2},64.788);
+tl.fromTo("#h-cards .c2",{opacity:0,y:36},{opacity:1,y:0,duration:.8,ease:"power3.out"},66.080);
+var hc2 = {v:0};tl.to(hc2,{v:9,duration:1.8,ease:"power2.out",onUpdate:function(){document.getElementById("h-num2").textContent=Math.round(hc2.v);}},66.230);
+tl.fromTo("#h-bar2",{scaleX:0},{scaleX:0.04,duration:1.8,ease:"power2.out"},66.230);
+tl.to("#h-cards .c2",{y:-6,duration:1.6,ease:"sine.inOut",yoyo:true,repeat:0},67.080);
+tl.fromTo("#h-foot",{opacity:0,y:16},{opacity:1,y:0,duration:.6,ease:"power2.out"},68.372);
+tl.fromTo("#cap7",{opacity:0,y:26},{opacity:1,y:0,duration:.45,ease:"power3.out"},60.550);
+tl.to("#cap7",{y:-6,duration:8.400,ease:"none"},61.000);
+tl.to("#cap7",{opacity:0,duration:.35,ease:"power2.in"},69.400);
+tl.fromTo("#z-b1",{x:-70,y:50},{x:220,y:-90,duration:7.080,ease:"none"},69.900);
+tl.fromTo("#z-b2",{x:60,y:0},{x:-230,y:120,duration:7.080,ease:"none"},69.900);
+tl.to("#z-inner",{y:-12,duration:7.080,ease:"sine.inOut"},69.900);
+tl.fromTo("#s8 .w",{opacity:0,y:40},{opacity:1,y:0,duration:.7,ease:"power3.out",stagger:.28},70.050);
+tl.fromTo("#z-sub",{opacity:0,y:16},{opacity:1,y:0,duration:.5,ease:"power2.out"},71.882);
+tl.fromTo("#z-url",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},73.086);
+tl.to("#z-url",{scale:1.04,duration:1.0,ease:"sine.inOut",yoyo:true,repeat:2},73.886);
+tl.fromTo("#z-stack",{opacity:0},{opacity:1,duration:.6},74.573);
+tl.fromTo("#z-thanks",{opacity:0,y:14},{opacity:1,y:0,duration:.5,ease:"power2.out"},75.706);
+tl.fromTo("#progfill",{scaleX:0},{scaleX:1,duration:76.980,ease:"none"},0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

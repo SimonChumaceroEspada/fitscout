@@ -1,0 +1,28 @@
+FitScout demo v3 (EN) voice=en-US-AriaNeural rate=-5%
+
+00. title
+Narration: Applying blind is the problem. A score like 82 percent does not show what your CV proves. FitScout checks the proof, line by line.
+
+01. clip
+Narration: Paste a job description, add your CV as PDF or text, and press Analyze fit. Company and role are optional.
+
+02. clip
+Narration: Or try the sample. One click fills a real CV and a real job post.
+
+03. clip
+Narration: Real steps run live: upload, parse, match, report, done.
+
+04. clip
+Narration: Most requirements covered, one clear gap. Every requirement shows its exact evidence lines. Partial proof counts as needs review, never covered.
+
+05. clip
+Narration: No job in sight? Jobs for you searches free APIs from your CV and deduplicates the results. Paste the full post for a real score.
+
+06. scoring
+Narration: Embeddings only find candidate lines. The verdict is exact: whole-word checks in a five-line window. Words must appear together, or they do not count.
+
+07. calibration
+Narration: Calibrated, not guessed. Twenty golden pairs: eight fit at ten, three stretch at four, nine no-fit at zero. All pass.
+
+08. close
+Narration: FitScout. Proof, not vibes. Live at fitscout-simon dot duckdns dot org.

@@ -10,9 +10,19 @@
 [![Postgres](https://img.shields.io/badge/Postgres-pgvector-4169E1?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 
-🚀 **[Live demo](https://fitscout-simon.duckdns.org/)** · 🏗️ **[Architecture](docs/architecture.html)** · 📄 **[Demo script](DEMO.md)** · 🧪 **[Golden set](evals/golden.json)**
+🎬 **[Demo video](demo-video/fitscout-demo-v3-en.mp4)** · 🚀 **[Live demo](https://fitscout-simon.duckdns.org/)** · 🏗️ **[Architecture](docs/architecture.html)** · 📄 **[Demo script](DEMO.md)** · 🧪 **[Golden set](evals/golden.json)**
 
 FitScout checks what a CV can prove against a job post. It returns a /10 score, the exact evidence lines, the gaps, a short outreach draft, and the parser and scorer used.
+
+---
+
+## 🎬 Demo video
+
+[![Watch the FitScout demo](docs/demo-video.jpg)](demo-video/fitscout-demo-v3-en.mp4)
+
+▶️ **[Watch the 77 second demo (English, MP4, 24 MB)](demo-video/fitscout-demo-v3-en.mp4)** · 🇪🇸 **[Versión en español (1:22, MP4)](demo-video/fitscout-demo-v3-es.mp4)**
+
+Real screen recordings of the live app: CV and JD input, score and evidence, gaps, outreach draft, and the job finder. The build pipeline is in [demo-video/README.md](demo-video/README.md).
 
 ---
 
