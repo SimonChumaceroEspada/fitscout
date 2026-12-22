@@ -6,4 +6,5 @@ __pycache__/
 *.tar.gz
 *.pem
 jobs-options.html
+header-options.html
 .archify/

@@ -20,6 +20,7 @@ def clear_overrides():
 @pytest.fixture(autouse=True)
 def no_embeddings(monkeypatch):
     monkeypatch.setenv("USE_EMBEDDINGS", "0")
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "1000")
 
 
 def test_health_ok():
@@ -135,6 +136,30 @@ def test_analyze_rejects_blank_text():
         json={"cv_text": "   ", "jd_text": "We need Python."},
     )
     assert response.status_code == 422
+
+
+def test_analyze_rate_limited(monkeypatch):
+    from app.limits import limiter
+
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "1")
+    monkeypatch.setattr(
+        "app.main.parse_jd",
+        lambda jd_text, cv_text: (
+            [Requirement(text="Python", groups=[["Python"]])],
+            "offline",
+        ),
+    )
+    limiter.reset()
+    payload = {
+        "cv_text": "Python developer.",
+        "jd_text": "We need Python.",
+    }
+    first = client.post("/analyze", json=payload)
+    second = client.post("/analyze", json=payload)
+    limiter.reset()
+    assert first.status_code == 200
+    assert second.status_code == 429
+    assert second.json()["detail"].startswith("Too many requests")
 
 
 def test_analyze_uses_judge_when_enabled(monkeypatch):

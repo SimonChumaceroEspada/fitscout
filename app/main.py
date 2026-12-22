@@ -13,6 +13,7 @@ from fastapi import (
     File,
     Form,
     HTTPException,
+    Request,
     Response,
     UploadFile,
     status,
@@ -28,6 +29,7 @@ from app.db import check_db
 from app.feed import load_feed
 from app.finder import search_jobs
 from app.judge import judge_results
+from app.limits import limiter
 from app.matching import coverage, match_requirements, score_results
 from app.parser import parse_jd
 from app.report import band_label, build_bullets, build_outreach
@@ -106,6 +108,20 @@ def judge_enabled() -> bool:
 def use_embeddings() -> bool:
     value = os.getenv("USE_EMBEDDINGS", "1").strip().lower()
     return value not in {"0", "false", "no"}
+
+
+def client_key(request: Request) -> str:
+    """Client IP. Caddy is not in front yet, so no X-Forwarded-For."""
+    return request.client.host if request.client else "unknown"
+
+
+def limited(request: Request) -> None:
+    if not limiter.allow(client_key(request)):
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Wait a minute and try again.",
+            headers={"Retry-After": "60"},
+        )
 
 
 def _response(state: PipelineState) -> AnalyzeResponse:
@@ -340,7 +356,9 @@ def health(response: Response, db: bool = Depends(db_ok)) -> dict[str, str]:
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)
-def analyze(payload: AnalyzeRequest) -> AnalyzeResponse:
+def analyze(
+    payload: AnalyzeRequest, _rate: None = Depends(limited)
+) -> AnalyzeResponse:
     return build_analysis(
         payload.cv_text,
         payload.jd_text,
@@ -356,6 +374,7 @@ async def create_job(
     company: str = Form(""),
     role: str = Form(""),
     cv_file: UploadFile | None = File(None),
+    _rate: None = Depends(limited),
 ) -> dict[str, str]:
     jd = jd_text.strip()
     if not jd:
@@ -419,6 +438,7 @@ def finder_jobs(
     worldwide: bool = Form(True),
     max_results: int = Form(30),
     cv_file: UploadFile | None = File(None),
+    _rate: None = Depends(limited),
 ) -> dict:
     cv = cv_text.strip()
     if cv_file is not None and cv_file.filename:
