@@ -110,8 +110,17 @@ def use_embeddings() -> bool:
     return value not in {"0", "false", "no"}
 
 
+def _trust_proxy() -> bool:
+    value = os.getenv("TRUST_PROXY", "0").strip().lower()
+    return value in {"1", "true", "yes"}
+
+
 def client_key(request: Request) -> str:
-    """Client IP. Caddy is not in front yet, so no X-Forwarded-For."""
+    """Client IP. Behind Caddy, trust the first X-Forwarded-For value."""
+    if _trust_proxy():
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
 

@@ -74,14 +74,30 @@ FastAPI, pgvector, FastEmbed bge-small-en-v1.5, Groq `openai/gpt-oss-120b`, Dock
 - The score is exact term proof, not a measure of seniority or domain depth.
 - The free Groq tier is rate limited. The offline parser is a fallback, not a replacement.
 
-## Status
+## Deploy on EC2
 
-- Core app and hunter feed: done.
+Use the demo stack with Caddy in front:
+
+```bash
+docker compose -f docker-compose.ec2.yml up -d --build
+```
+
+Caddy gets and renews the HTTPS certificate for the domain in `Caddyfile` and redirects HTTP to HTTPS. The API and the database publish no host ports. Open ports 80 and 443 in the security group.
+
+## Rate limit
+
+`/analyze`, `/analyze/jobs` and `/finder/jobs` allow 15 requests per minute per IP. Set `RATE_LIMIT_PER_MIN` to change it, or `0` to turn it off. Behind Caddy, set `TRUST_PROXY=1` so the limit reads `X-Forwarded-For`. Over the limit returns 429.
+
+## Progress
+
+- Core scorer, parser, report and UI: done.
+- Golden set (20 pairs) and CI: done.
 - API finder from CV: done.
-- 20-pair gate and CI: done.
-- Docker run: done, verified at http://localhost:8000/ and on EC2.
-- AWS deploy: done for demo on EC2 over HTTP; domain and HTTPS pending.
-- 90s demo: script ready; video pending.
+- Private GitHub repo: done.
+- Docker run: done, verified locally and on EC2.
+- AWS EC2 demo: running; HTTPS with Caddy and DuckDNS added.
+- Browser tab icon: done.
+- 90s demo video: pending.
 
 ## Tests
 

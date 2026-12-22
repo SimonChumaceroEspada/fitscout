@@ -1,0 +1,65 @@
+# EC2 demo stack. Caddy runs HTTPS in front, API and DB stay private.
+# Run: docker compose -f docker-compose.ec2.yml up -d --build
+# Reads GROQ_API_KEY from the .env file in this folder.
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://fitscout:fitscout@db:5432/fitscout
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-120b}
+      GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:-openai/gpt-oss-20b}
+      JUDGE_PARTIALS: ${JUDGE_PARTIALS:-0}
+      USE_EMBEDDINGS: ${USE_EMBEDDINGS:-0}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-15}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      XRAY_DIR: /data/xray
+      XRAY_FUENTES_DIR: /data/xray
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: fitscout
+      POSTGRES_PASSWORD: fitscout
+      POSTGRES_DB: fitscout
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitscout -d fitscout"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
