@@ -131,15 +131,3 @@ Caddy gets and renews the HTTPS certificate for the domain in `Caddyfile` and re
 ## 🚦 Rate limit
 
 `/analyze`, `/analyze/jobs` and `/finder/jobs` allow 15 requests per minute per IP. Set `RATE_LIMIT_PER_MIN` to change it, or `0` to turn it off. Behind Caddy, set `TRUST_PROXY=1` so the limit reads `X-Forwarded-For`. Over the limit returns 429.
-
-## 🗺️ Progress
-
-- Core scorer, parser, report and UI: done.
-- Golden set (20 pairs) and CI: done.
-- API finder from CV: done.
-- Private GitHub repo: done.
-- Docker run: done, verified locally and on EC2.
-- AWS EC2 demo: running; HTTPS with Caddy and DuckDNS added.
-- Architecture diagram: done, animated dark diagram in `docs/architecture.png` and `docs/architecture.html`.
-- Browser tab icon: done.
-- 90s demo video: pending.

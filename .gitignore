@@ -1,17 +1,46 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# Local config and secrets
 .env
-*.tar.gz
+.env.*
+!.env.example
 *.pem
+*.key
+*.tar.gz
+
+# Local scratch pages and agent notes
 jobs-options.html
 header-options.html
-.archify/
-demo-video/work/
 AGENTS.md
+CLAUDE.md
+.archify/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs and dependencies
+*.log
+node_modules/
+
+# Demo video build files (generated or large)
+demo-video/work/
 demo-video/tools/
+demo-video/voice-samples/
+demo-video/voice-samples.zip
 demo-video/fitscout-hf/.hf-cache*/
 demo-video/fitscout-hf/.hyperframes/
-demo-video/fitscout-hf/snapshots-en*/
-demo-video/fitscout-hf/assets/raw/*.webm
+demo-video/fitscout-hf/snapshots-*/
+demo-video/fitscout-hf/renders/
+demo-video/fitscout-hf/assets/raw/
+demo-video/fitscout-hf/assets/clips/
+demo-video/fitscout-hf/assets/audio-en/
+demo-video/fitscout-hf/assets/audio-es/
+demo-video/fitscout-demo-en.mp4
+demo-video/fitscout-demo-es.mp4
