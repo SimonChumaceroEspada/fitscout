@@ -22,6 +22,12 @@ People apply to jobs blindly. A generic match score does not show if the CV prov
 - Read the score, evidence, needs review, gaps, CV snapshot, outreach draft and tailored bullets.
 - See the provider: Groq model or offline; embeddings or all-lines; judge off or model; exact scorer.
 
+## Architecture
+
+![FitScout architecture](docs/architecture.png)
+
+Open [docs/architecture.html](docs/architecture.html) for the interactive diagram.
+
 ## Score method
 
 The matcher splits the CV into lines. It checks every 5-line window with whole-word matches. A requirement is covered only when all its term groups appear in the same window. If the words exist somewhere but not together, it is partial (parcial): it shows as needs review and does not count. Coverage (cobertura) is covered requirements divided by total. The embeddings only retrieve candidate lines; the exact match is the verdict.
@@ -104,6 +110,7 @@ Caddy gets and renews the HTTPS certificate for the domain in `Caddyfile` and re
 - Private GitHub repo: done.
 - Docker run: done, verified locally and on EC2.
 - AWS EC2 demo: running; HTTPS with Caddy and DuckDNS added.
+- Architecture diagram: done, in `docs/architecture.png` and `docs/architecture.html`.
 - Browser tab icon: done.
 - 90s demo video: pending.
 
