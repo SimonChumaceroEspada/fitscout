@@ -9,3 +9,9 @@ jobs-options.html
 header-options.html
 .archify/
 demo-video/work/
+AGENTS.md
+demo-video/tools/
+demo-video/fitscout-hf/.hf-cache*/
+demo-video/fitscout-hf/.hyperframes/
+demo-video/fitscout-hf/snapshots-en*/
+demo-video/fitscout-hf/assets/raw/*.webm
