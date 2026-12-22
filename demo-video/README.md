@@ -4,10 +4,12 @@
 
 | File | Language | Voice | Length |
 |---|---|---|---|
-| `fitscout-demo-v3-en.mp4` | English | en-US-AriaNeural (-5%) | 1:17 |
-| `fitscout-demo-v3-es.mp4` | Spanish | es-MX-DaliaNeural (-5%) | 1:22 |
+| `docs/videos/fitscout-demo-v3-en.mp4` | English | en-US-AriaNeural (-5%) | 1:17 |
+| `docs/videos/fitscout-demo-v3-es.mp4` | Spanish | es-MX-DaliaNeural (-5%) | 1:22 |
 
-1280x720, H.264 + AAC, animated captions, top progress bar.
+1280x720, H.264 + AAC, animated captions, top progress bar. The player page is
+`docs/index.html` (GitHub Pages). Renders go to `fitscout-hf/renders/` (local);
+copy the final files to `docs/videos/`.
 
 Built with [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0):
 GSAP-animated intro, scoring and calibration scenes are composed in HTML, and the
