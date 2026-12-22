@@ -2,6 +2,14 @@
 
 FitScout checks what a CV can prove against a job post. It returns a /10 score, the exact evidence lines, the gaps, a short outreach draft, and the parser and scorer used.
 
+## Live demo
+
+https://fitscout-simon.duckdns.org/
+
+![Fit report](docs/screen-report.png)
+
+![Jobs for you](docs/screen-jobs.png)
+
 ## Problem
 
 People apply to jobs blindly. A generic match score does not show if the CV proves the requirements. FitScout shows the proof.
