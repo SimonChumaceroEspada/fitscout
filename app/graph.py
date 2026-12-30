@@ -12,6 +12,7 @@ from app.db import get_checkpointer
 from app.judge import judge_results
 from app.matching import coverage, match_requirements, score_results
 from app.report import band_label, build_bullets, build_outreach
+from app.research import research_company
 from app.retrieval import CVRetriever
 from app.state import PipelineState
 
@@ -37,6 +38,14 @@ def _use_embeddings() -> bool:
 
 def parse_cv_node(state: PipelineState) -> dict:
     return {"cv_profile": parse_cv(state["cv_text"])}
+
+
+def web_research_node(state: PipelineState) -> dict:
+    return {
+        "research": research_company(
+            state.get("company_url", ""), state.get("company", "")
+        )
+    }
 
 
 def _make_parse_jd_node(parse_jd_fn):
@@ -172,14 +181,17 @@ def build_graph(parse_jd_fn=None, judge_fn=None) -> StateGraph:
     builder = StateGraph(PipelineState)
     builder.add_node("parse_cv", parse_cv_node)
     builder.add_node("parse_jd", _make_parse_jd_node(parse_jd_fn))
+    builder.add_node("web_research", web_research_node)
     builder.add_node("match", match_node)
     builder.add_node("judge", _make_judge_node(judge_fn))
     builder.add_node("report", report_node)
 
     builder.add_edge(START, "parse_cv")
     builder.add_edge(START, "parse_jd")
+    builder.add_edge(START, "web_research")
     builder.add_edge("parse_cv", "match")
     builder.add_edge("parse_jd", "match")
+    builder.add_edge("web_research", "match")
     builder.add_conditional_edges(
         "match",
         route_after_match,

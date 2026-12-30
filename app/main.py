@@ -60,6 +60,7 @@ class AnalyzeRequest(BaseModel):
     jd_text: str = Field(min_length=1, max_length=MAX_JD_CHARS)
     company: str = Field(default="", max_length=200)
     role: str = Field(default="", max_length=200)
+    company_url: str = Field(default="", max_length=500)
 
     @field_validator("cv_text", "jd_text")
     @classmethod
@@ -90,6 +91,7 @@ class AnalyzeResponse(BaseModel):
     cv_years: list[str] = Field(default_factory=list)
     outreach: str = ""
     bullets: list[str] = Field(default_factory=list)
+    research: dict = Field(default_factory=dict)
     requirements: list[RequirementResult]
     note: str
 
@@ -148,6 +150,7 @@ def _response(state: PipelineState) -> AnalyzeResponse:
         cv_years=state["cv_profile"].years,
         outreach=state["outreach"],
         bullets=state["bullets"],
+        research=state.get("research", {}),
         requirements=[
             RequirementResult(
                 text=result.text,
@@ -168,12 +171,14 @@ def build_analysis(
     role: str = "",
     progress: Callable[[str, str, str], None] | None = None,
     thread_id: str | None = None,
+    company_url: str = "",
 ) -> AnalyzeResponse:
     state: PipelineState = {
         "cv_text": cv_text,
         "jd_text": jd_text,
         "company": company.strip(),
         "role": role.strip(),
+        "company_url": company_url.strip(),
     }
     if progress:
         progress("parse", "active", "Parsing the job description")
@@ -289,13 +294,20 @@ def run_job(
     jd_text: str,
     company: str,
     role: str,
+    company_url: str = "",
 ) -> None:
     def progress(key: str, step_status: str, detail: str) -> None:
         _set_step(job_id, key, step_status, detail)
 
     try:
         result = build_analysis(
-            cv_text, jd_text, company, role, progress, thread_id=job_id
+            cv_text,
+            jd_text,
+            company,
+            role,
+            progress,
+            thread_id=job_id,
+            company_url=company_url,
         )
         with JOBS_LOCK:
             job = JOBS.get(job_id)
@@ -338,6 +350,7 @@ def analyze(
         payload.jd_text,
         payload.company,
         payload.role,
+        company_url=payload.company_url,
     )
 
 
@@ -347,6 +360,7 @@ async def create_job(
     jd_text: str = Form(""),
     company: str = Form(""),
     role: str = Form(""),
+    company_url: str = Form(""),
     cv_file: UploadFile | None = File(None),
     _rate: None = Depends(limited),
 ) -> dict[str, str]:
@@ -380,7 +394,14 @@ async def create_job(
         }
     threading.Thread(
         target=run_job,
-        args=(job_id, cv, jd, company.strip()[:200], role.strip()[:200]),
+        args=(
+            job_id,
+            cv,
+            jd,
+            company.strip()[:200],
+            role.strip()[:200],
+            company_url.strip()[:500],
+        ),
         daemon=True,
     ).start()
     return {"job_id": job_id}

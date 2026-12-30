@@ -38,11 +38,11 @@ LangGraph · FastAPI · pgvector · Docker + Docker Compose · GitHub Actions (e
 - [x] Repo scaffold + docker-compose (API + pgvector) running locally
 - [x] JD parser (Groq + offline fallback) + exact match node
 - [x] CV section parser + embedding retrieval
-- [ ] Web research node (company URL + salary signals)
+- [x] Web research node (company URL + salary signals)
 - [x] 20-pair golden set + LLM judge + CI gate
 - [x] Dashboard UI (live progress map + score bar + evidence + draft)
 - [ ] AWS EC2 deploy + live link
-- [ ] 90s demo video (problem → happy path → hard case → numbers → lesson)
+- [x] 90s demo video (problem → happy path → hard case → numbers → lesson)
 
 ## Rules carried over
 - No em-dash anywhere in outputs or drafts.
