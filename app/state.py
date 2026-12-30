@@ -9,8 +9,10 @@ class PipelineState(TypedDict, total=False):
     jd_text: str
     company: str
     role: str
+    company_url: str
     cv_profile: CVProfile
     requirements: list[Requirement]
+    research: dict[str, object]
     provider: str
     results: list[MatchResult]
     score: int

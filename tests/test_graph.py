@@ -12,14 +12,16 @@ def test_graph_contract_uses_real_langgraph_stategraph():
     assert isinstance(builder, StateGraph)
     assert isinstance(MAX_ITERATIONS, int) and MAX_ITERATIONS >= 1
 
-    expected_nodes = {"parse_cv", "parse_jd", "match", "judge", "report"}
+    expected_nodes = {"parse_cv", "parse_jd", "web_research", "match", "judge", "report"}
     assert expected_nodes.issubset(set(builder.nodes.keys()))
 
-    # Fan-out from START to parse_cv and parse_jd, fan-in to match
+    # Fan-out from START to parse_cv, parse_jd and web_research, fan-in to match
     assert (START, "parse_cv") in builder.edges
     assert (START, "parse_jd") in builder.edges
+    assert (START, "web_research") in builder.edges
     assert ("parse_cv", "match") in builder.edges
     assert ("parse_jd", "match") in builder.edges
+    assert ("web_research", "match") in builder.edges
 
     # Conditional routing must be wired on match (needs_review -> judge / report)
     assert "match" in builder.branches
