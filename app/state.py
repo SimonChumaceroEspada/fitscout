@@ -21,3 +21,5 @@ class PipelineState(TypedDict, total=False):
     judge: str
     retrieval: str
     note: str
+    needs_review: bool
+    iterations: int
