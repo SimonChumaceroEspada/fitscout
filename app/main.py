@@ -28,6 +28,7 @@ from app.cv import extract_pdf_text, parse_cv
 from app.db import check_db
 from app.feed import load_feed
 from app.finder import search_jobs
+from app.graph import compile_graph
 from app.judge import judge_results
 from app.limits import limiter
 from app.matching import coverage, match_requirements, score_results
@@ -166,6 +167,7 @@ def build_analysis(
     company: str = "",
     role: str = "",
     progress: Callable[[str, str, str], None] | None = None,
+    thread_id: str | None = None,
 ) -> AnalyzeResponse:
     state: PipelineState = {
         "cv_text": cv_text,
@@ -173,87 +175,50 @@ def build_analysis(
         "company": company.strip(),
         "role": role.strip(),
     }
-    state["cv_profile"] = parse_cv(state["cv_text"])
     if progress:
         progress("parse", "active", "Parsing the job description")
-    state["requirements"], state["provider"] = parse_jd(
-        state["jd_text"], state["cv_text"]
-    )
-    if progress:
-        progress(
-            "parse",
-            "done",
-            f"{len(state['requirements'])} requirements found",
-        )
-    state["retrieval"] = "all-lines"
-    state["judge"] = "off"
-    if not state["requirements"]:
-        state["results"] = []
-        state["score"] = 0
-        state["coverage"] = 0.0
-        state["band"] = "Not a fit"
-        state["outreach"] = ""
-        state["bullets"] = []
-        state["note"] = "No requirements found in the job description."
-        return _response(state)
 
-    if progress:
-        progress("match", "active", "Checking CV lines for exact proof")
-    retriever = None
-    if use_embeddings():
-        try:
-            retriever = CVRetriever(state["cv_text"])
-            state["retrieval"] = "embeddings"
-        except Exception:
-            retriever = None
-    state["results"] = match_requirements(
-        state["cv_text"], state["requirements"], retriever=retriever
-    )
-    state["score"] = score_results(state["results"])
-    state["coverage"] = coverage(state["results"])
-    covered = sum(
-        1 for result in state["results"] if result.status == "covered"
-    )
-    if progress:
-        progress(
-            "match",
-            "done",
-            f"{state['score']}/10, {covered} of {len(state['results'])} covered",
-        )
-        progress("report", "active", "Building the outreach and the report")
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
-    if judge_enabled() and api_key:
-        model = (
-            os.getenv("GROQ_MODEL", llm.DEFAULT_MODEL).strip()
-            or llm.DEFAULT_MODEL
-        )
-        fallback_model = os.getenv(
-            "GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b"
-        ).strip()
-        state["results"] = judge_results(
-            state["results"], api_key, model, fallback_model
-        )
-        state["score"] = score_results(state["results"])
-        state["coverage"] = coverage(state["results"])
-        state["judge"] = f"groq:{model}"
-    state["band"] = band_label(state["score"])
-    state["outreach"] = build_outreach(
-        state["company"], state["results"]
-    )
-    state["bullets"] = build_bullets(state["results"])
-    state["note"] = "Scored with exact word-boundary checks."
-    if state["provider"] == "offline":
-        if api_key:
-            state["note"] = (
-                "Groq unavailable or rate limited. Using offline parser."
-            )
-        else:
-            state["note"] = (
-                "Offline heuristic parser. Add GROQ_API_KEY for better "
-                "requirement extraction."
-            )
-    if progress:
-        progress("report", "done", "Report ready")
+    graph = compile_graph(parse_jd_fn=parse_jd, judge_fn=judge_results)
+    config = {"configurable": {"thread_id": thread_id or str(uuid4())}}
+
+    for chunk in graph.stream(state, config=config, stream_mode="updates"):
+        for node_name, update in chunk.items():
+            if not isinstance(update, dict):
+                continue
+            state.update(update)
+            if not progress:
+                continue
+            if node_name == "parse_jd":
+                progress(
+                    "parse",
+                    "done",
+                    f"{len(state.get('requirements', []))} requirements found",
+                )
+                if state.get("requirements"):
+                    progress(
+                        "match",
+                        "active",
+                        "Checking CV lines for exact proof",
+                    )
+            elif node_name == "match" and state.get("requirements"):
+                covered = sum(
+                    1
+                    for result in state.get("results", [])
+                    if result.status == "covered"
+                )
+                progress(
+                    "match",
+                    "done",
+                    f"{state['score']}/10, {covered} of {len(state['results'])} covered",
+                )
+                progress(
+                    "report",
+                    "active",
+                    "Building the outreach and the report",
+                )
+            elif node_name == "report":
+                progress("report", "done", "Report ready")
+
     return _response(state)
 
 
@@ -330,7 +295,7 @@ def run_job(
 
     try:
         result = build_analysis(
-            cv_text, jd_text, company, role, progress
+            cv_text, jd_text, company, role, progress, thread_id=job_id
         )
         with JOBS_LOCK:
             job = JOBS.get(job_id)
