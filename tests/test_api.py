@@ -288,9 +288,15 @@ def test_analyze_jobs_rejects_blank_pdf():
 def test_index_serves_ui():
     response = client.get("/")
     assert response.status_code == 200
-    assert "Find the proof before you apply." in response.text
+    assert "See if you really fit a job" in response.text
+    assert 'id="hero-scanner"' in response.text
+    assert 'id="lang-toggle"' in response.text
+    assert 'id="score-donut"' in response.text
+    assert 'id="score-stacked"' in response.text
+    assert 'id="langgraph-dag"' in response.text
     assert 'id="company-url"' in response.text
     assert 'id="research-block"' in response.text
+    assert "app.js?v=15" in response.text
 
 
 def test_analyze_includes_company_research(monkeypatch):
