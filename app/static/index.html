@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles.css?v=13">
-  <script src="/static/app.js?v=13" defer></script>
+  <link rel="stylesheet" href="/static/styles.css?v=14">
+  <script src="/static/app.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +68,7 @@
               <label class="field"><span>Company <em>optional</em></span><input id="company" name="company" type="text" maxlength="200" placeholder="e.g. Niuro"></label>
               <label class="field"><span>Role <em>optional</em></span><input id="role" name="role" type="text" maxlength="200" placeholder="e.g. Web App Full-Stack Engineer"></label>
             </div>
+            <label class="field"><span>Company URL <em>optional</em></span><input id="company-url" name="company_url" type="url" maxlength="500" placeholder="https://company.com/careers"></label>
             <p class="field-error" id="jd-error" role="alert"></p>
           </fieldset>
         </div>
@@ -125,6 +126,7 @@
         <aside class="report-side">
           <section class="side-block"><h3>CV snapshot</h3><p class="side-big" id="skills-count"></p><div class="chips" id="skills-list"></div><p class="years" id="years-list"></p></section>
           <section class="side-block"><h3>Provider</h3><div class="badges" id="badge-list"></div></section>
+          <section class="side-block" id="research-block" hidden><h3>Company research</h3><p class="years" id="research-salary"></p><div class="chips" id="research-stack"></div><p class="years" id="research-note"></p></section>
           <section class="side-block" id="outreach-block"><div class="section-head"><h3>Outreach draft</h3><button class="text-button" id="copy-outreach" type="button">Copy</button></div><p class="outreach" id="outreach-text"></p></section>
           <section class="side-block" id="bullets-block"><h3>Tailored bullets</h3><ul class="bullets" id="bullets-list"></ul></section>
         </aside>

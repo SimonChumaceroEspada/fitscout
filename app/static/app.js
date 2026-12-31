@@ -259,7 +259,7 @@ function initialClientSteps() {
   ];
 }
 
-async function startJob(cv, jd, company, role) {
+async function startJob(cv, jd, company, role, companyUrl) {
   stopPolling();
   state.jobId = null;
   state.job = null;
@@ -270,6 +270,7 @@ async function startJob(cv, jd, company, role) {
   form.append("jd_text", jd);
   form.append("company", company);
   form.append("role", role);
+  form.append("company_url", companyUrl || "");
   if (cv.file) {
     form.append("cv_file", cv.file, cv.file.name);
   } else {
@@ -420,6 +421,37 @@ function renderBadges(result) {
     .join("");
 }
 
+function renderResearch(result) {
+  const research = result.research || {};
+  const block = $("research-block");
+  if (!research.status || research.status === "skipped") {
+    block.hidden = true;
+    return;
+  }
+  const salaries = research.salary_signals || [];
+  const stack = research.stack_signals || [];
+  $("research-salary").textContent = salaries.length
+    ? `Salary signals: ${salaries.join(" · ")}`
+    : "";
+  $("research-salary").hidden = !salaries.length;
+  $("research-stack").innerHTML = stack
+    .slice(0, 10)
+    .map((skill) => `<span class="chip">${escapeHtml(skill)}</span>`)
+    .join("");
+  const note = $("research-note");
+  if (research.status === "error") {
+    note.textContent = "Could not reach that URL. Scoring continued without it.";
+    note.hidden = false;
+  } else if (!salaries.length && !stack.length) {
+    note.textContent = "No salary or stack signals found on that page.";
+    note.hidden = false;
+  } else {
+    note.textContent = "";
+    note.hidden = true;
+  }
+  block.hidden = false;
+}
+
 function renderReport(job) {
   const result = job.result;
   const requirements = result.requirements || [];
@@ -479,6 +511,7 @@ function renderReport(job) {
       : "");
   $("years-list").textContent = (result.cv_years || []).join(" · ");
   renderBadges(result);
+  renderResearch(result);
   $("outreach-text").textContent =
     result.outreach || "No draft for this report.";
   $("outreach-block").hidden = !result.outreach;
@@ -733,6 +766,7 @@ function useSample() {
   $("jd-text").value = SAMPLE.jd;
   $("company").value = SAMPLE.company;
   $("role").value = SAMPLE.role;
+  $("company-url").value = "";
   clearErrors();
   syncFinderCv();
   $("cv-text").focus();
@@ -759,6 +793,7 @@ function init() {
       jd,
       $("company").value.trim(),
       $("role").value.trim(),
+      $("company-url").value.trim(),
     );
   });
 

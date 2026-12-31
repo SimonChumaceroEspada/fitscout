@@ -289,6 +289,42 @@ def test_index_serves_ui():
     response = client.get("/")
     assert response.status_code == 200
     assert "Find the proof before you apply." in response.text
+    assert 'id="company-url"' in response.text
+    assert 'id="research-block"' in response.text
+
+
+def test_analyze_includes_company_research(monkeypatch):
+    monkeypatch.setattr(
+        "app.main.parse_jd",
+        lambda jd_text, cv_text: (
+            [Requirement(text="Python", groups=[["Python"]])],
+            "offline",
+        ),
+    )
+    monkeypatch.setattr(
+        "app.graph.research_company",
+        lambda company_url, company="": {
+            "status": "ok",
+            "url": company_url,
+            "company": company,
+            "salary_signals": ["$140,000 USD"],
+            "stack_signals": ["Python", "Docker"],
+        },
+    )
+    response = client.post(
+        "/analyze",
+        json={
+            "cv_text": "Python and Docker.",
+            "jd_text": "Requirements: Python",
+            "company": "Acme",
+            "company_url": "https://acme.example/careers",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["research"]["status"] == "ok"
+    assert body["research"]["salary_signals"] == ["$140,000 USD"]
+    assert body["research"]["stack_signals"] == ["Python", "Docker"]
 
 
 def test_static_assets():
