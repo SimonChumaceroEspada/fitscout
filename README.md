@@ -41,7 +41,7 @@ Real screen recordings of the live app: CV and JD input, score and evidence, gap
 
 ## 🏗️ Architecture
 
-![FitScout architecture](docs/architecture.gif)
+![FitScout architecture](docs/architecture.png)
 
 The animated diagram shows the request path, LLM parsing, retrieval, exact matching, the API finder and the EC2 deployment. Open the [interactive diagram](https://simonchumaceroespada.github.io/fitscout/architecture.html), or see [docs/architecture.png](docs/architecture.png) for a still image.
 

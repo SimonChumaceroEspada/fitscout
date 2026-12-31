@@ -86,6 +86,26 @@ const I18N = {
     gap: "Gap",
     missingLabel: "Missing",
     noEvidence: "No matching line found in the CV.",
+    bandFit: "Strong fit",
+    bandStretch: "Worth a stretch",
+    bandNoFit: "Not a fit",
+    ofReqs: "requirements covered",
+    coverageLabel: "Coverage",
+    skillsFound: "skills found",
+    moreLabel: "more",
+    salarySignals: "Salary signals",
+    researchError: "Could not reach that URL. Scoring continued without it.",
+    researchBlocked: "Private or internal URL blocked for security.",
+    researchEmpty: "No salary or stack signals found on that page.",
+    stepDone: "Done",
+    stepActive: "In progress",
+    stepError: "Stopped",
+    stepWaiting: "Waiting",
+    dagParallel: "parallel",
+    dagJudge: "judge active",
+    noReqsTitle: "No requirements found in this job description.",
+    noReqsSub: "Try a post with a clear requirements section.",
+    noDraft: "No draft for this report.",
   },
   es: {
     navCheck: "Evaluar vacante",
@@ -160,6 +180,26 @@ const I18N = {
     gap: "Brecha",
     missingLabel: "Falta",
     noEvidence: "No se encontró línea coincidente en el CV.",
+    bandFit: "Buen ajuste",
+    bandStretch: "Ajuste parcial",
+    bandNoFit: "No encaja",
+    ofReqs: "requisitos cubiertos",
+    coverageLabel: "Cobertura",
+    skillsFound: "skills detectadas",
+    moreLabel: "más",
+    salarySignals: "Señales salariales",
+    researchError: "No se pudo acceder a esa URL. El puntaje continuó sin ella.",
+    researchBlocked: "URL interna o privada bloqueada por seguridad.",
+    researchEmpty: "No se encontraron señales salariales ni de stack en esa página.",
+    stepDone: "Listo",
+    stepActive: "En curso",
+    stepError: "Detenido",
+    stepWaiting: "En espera",
+    dagParallel: "paralelo",
+    dagJudge: "juez activo",
+    noReqsTitle: "No se encontraron requisitos en esta vacante.",
+    noReqsSub: "Prueba con una publicación que tenga sección de requisitos clara.",
+    noDraft: "Sin borrador para este reporte.",
   },
 };
 
@@ -501,12 +541,12 @@ function renderProgress(steps) {
             : String(index + 1).padStart(2, "0");
       const label =
         step.status === "done"
-          ? "Done"
+          ? t("stepDone")
           : step.status === "active"
-            ? "In progress"
+            ? t("stepActive")
             : step.status === "error"
-              ? "Stopped"
-              : "Waiting";
+              ? t("stepError")
+              : t("stepWaiting");
       const current =
         step.status === "active" ? ' aria-current="step"' : "";
       return `<li class="step step--${escapeHtml(step.status)}"${current}><span class="step-icon">${icon}</span><div class="step-body"><p class="step-label">${escapeHtml(step.label)}</p><p class="step-detail">${escapeHtml(step.detail || "")}</p></div><span class="step-status">${label}</span></li>`;
@@ -612,31 +652,37 @@ function renderStackedBar(covered, partial, gaps) {
   ].join("");
 }
 
+function localizeBand(band) {
+  if (band === "Strong fit") return t("bandFit");
+  if (band === "Worth a stretch") return t("bandStretch");
+  return t("bandNoFit");
+}
+
 function renderDag(result) {
   const judgeActive = result.judge && result.judge !== "off";
   const resStatus = (result.research && result.research.status) || "skipped";
   const resFill =
     resStatus === "ok"
       ? "#ecfdf5"
-      : resStatus === "error"
+      : resStatus === "error" || resStatus === "blocked"
         ? "#fef2f2"
         : "#f1f5f9";
   const resStroke =
     resStatus === "ok"
       ? "#10b981"
-      : resStatus === "error"
+      : resStatus === "error" || resStatus === "blocked"
         ? "#ef4444"
         : "#cbd5e1";
   const resText =
     resStatus === "ok"
       ? "#065f46"
-      : resStatus === "error"
+      : resStatus === "error" || resStatus === "blocked"
         ? "#991b1b"
         : "#64748b";
   const judgeFill = judgeActive ? "#fffbeb" : "#f8fafc";
   const judgeStroke = judgeActive ? "#f59e0b" : "#cbd5e1";
   const judgeText = judgeActive ? "#b45309" : "#94a3b8";
-  $("dag-status").textContent = judgeActive ? "judge active" : "parallel";
+  $("dag-status").textContent = judgeActive ? t("dagJudge") : t("dagParallel");
   $("langgraph-dag").innerHTML = `<svg viewBox="0 0 560 112">
     <path d="M58 56 C95 56, 95 22, 132 22" fill="none" stroke="#cbd5e1" stroke-width="2"/>
     <path d="M58 56 L132 56" fill="none" stroke="#cbd5e1" stroke-width="2"/>
@@ -720,7 +766,7 @@ function renderResearch(result) {
   const salaries = research.salary_signals || [];
   const stack = research.stack_signals || [];
   $("research-salary").textContent = salaries.length
-    ? `Salary signals: ${salaries.join(" · ")}`
+    ? `${t("salarySignals")}: ${salaries.join(" · ")}`
     : "";
   $("research-salary").hidden = !salaries.length;
   $("research-stack").innerHTML = stack
@@ -728,11 +774,14 @@ function renderResearch(result) {
     .map((skill) => `<span class="chip">${escapeHtml(skill)}</span>`)
     .join("");
   const note = $("research-note");
-  if (research.status === "error") {
-    note.textContent = "Could not reach that URL. Scoring continued without it.";
+  if (research.status === "blocked") {
+    note.textContent = t("researchBlocked");
+    note.hidden = false;
+  } else if (research.status === "error") {
+    note.textContent = t("researchError");
     note.hidden = false;
   } else if (!salaries.length && !stack.length) {
-    note.textContent = "No salary or stack signals found on that page.";
+    note.textContent = t("researchEmpty");
     note.hidden = false;
   } else {
     note.textContent = "";
@@ -764,30 +813,28 @@ function renderReport(job) {
   $("report-role").textContent = role;
   $("report-score").innerHTML = `${result.score}<span class="score-den">/10</span>`;
   $("report-score").className = `score ${band}`;
-  $("report-band").textContent = result.band;
+  $("report-band").textContent = localizeBand(result.band);
   $("report-band").className = `v15-band-pill ${band}`;
-  $("report-coverage").textContent = `Coverage ${coverage}%`;
+  $("report-coverage").textContent = `${t("coverageLabel")} ${coverage}%`;
   const fill = $("score-bar-fill");
   fill.style.width = `${coverage}%`;
   fill.className = `fill ${band}`;
   renderDonut(result.score, band);
   renderStackedBar(covered, partial, gaps);
   renderDag(result);
-  const parts = [`${covered} of ${total} requirements covered`];
+  const parts = [`${covered}/${total} ${t("ofReqs")}`];
   if (partial) {
-    parts.push(
-      `${partial} ${partial === 1 ? "needs" : "need"} review`,
-    );
+    parts.push(`${partial} ${t("partial").toLowerCase()}`);
   }
   if (gaps) {
-    parts.push(`${gaps} ${gaps === 1 ? "gap" : "gaps"}`);
+    parts.push(`${gaps} ${t("gap").toLowerCase()}`);
   }
   $("report-summary").textContent = `${parts.join(" · ")}`;
   $("evidence-count").textContent = `${covered} ${t("covered").toLowerCase()} / ${partial} ${t("partial").toLowerCase()} / ${gaps} ${t("gap").toLowerCase()}`;
   const skills = result.cv_skills || [];
   $("evidence-list").innerHTML = requirements.length
     ? requirements.map((item, idx) => evidenceRow(item, idx, skills)).join("")
-    : '<div class="empty"><p>No requirements found in this job description.</p><p>Try a post with a clear requirements section.</p></div>';
+    : `<div class="empty"><p>${escapeHtml(t("noReqsTitle"))}</p><p>${escapeHtml(t("noReqsSub"))}</p></div>`;
   $("evidence-list").querySelectorAll("[data-acc]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.acc);
@@ -795,7 +842,7 @@ function renderReport(job) {
       renderReport(state.job);
     });
   });
-  $("skills-count").textContent = `${skills.length} skills found`;
+  $("skills-count").textContent = `${skills.length} ${t("skillsFound")}`;
   $("skills-list").innerHTML =
     skills
       .slice(0, 10)
@@ -804,13 +851,13 @@ function renderReport(job) {
       )
       .join("") +
     (skills.length > 10
-      ? `<span class="chip chip-more">+${skills.length - 10} more</span>`
+      ? `<span class="chip chip-more">+${skills.length - 10} ${t("moreLabel")}</span>`
       : "");
   $("years-list").textContent = (result.cv_years || []).join(" · ");
   renderBadges(result);
   renderResearch(result);
   $("outreach-text").textContent =
-    result.outreach || "No draft for this report.";
+    result.outreach || t("noDraft");
   $("outreach-block").hidden = !result.outreach;
   $("bullets-list").innerHTML = (result.bullets || [])
     .map((bullet) => `<li>${escapeHtml(bullet)}</li>`)
