@@ -296,7 +296,7 @@ def test_index_serves_ui():
     assert 'id="langgraph-dag"' in response.text
     assert 'id="company-url"' in response.text
     assert 'id="research-block"' in response.text
-    assert "app.js?v=15" in response.text
+    assert "app.js?v=16" in response.text
 
 
 def test_analyze_includes_company_research(monkeypatch):
