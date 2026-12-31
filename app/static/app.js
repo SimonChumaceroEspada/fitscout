@@ -10,7 +10,162 @@ const views = [
   "feed-view",
 ];
 
+const LANG_KEY = "fitscoutLang";
+
+const I18N = {
+  en: {
+    navCheck: "Check a job",
+    navJobs: "Jobs for you",
+    newAnalysis: "New analysis",
+    heroBadge: "Free · No account needed",
+    heroTitle: "See if you really fit a job — with proof.",
+    heroSub:
+      "Upload your CV and paste a job post. FitScout checks line by line what you can prove, highlights exact evidence, flags gaps, and drafts your message.",
+    heroCta: "Check a job now →",
+    trySample: "Try a sample",
+    trust1: "✓ Exact CV citations",
+    trust2: "✓ Zero invented experience",
+    trust3: "✓ ~15s per report",
+    scanBadge: "Live proof scan",
+    scanResult: "Strong fit · 3 covered · 1 review",
+    how1Title: "Add your CV",
+    how1Sub: "Drop a PDF or paste plain text.",
+    how2Title: "Paste the job post",
+    how2Sub: "Perks and fluff are stripped out.",
+    how3Title: "Get cited proof",
+    how3Sub: "Score, exact lines, gaps, and draft.",
+    formTitle: "Start your check",
+    formSub:
+      "Exact word-boundary checks in a 5-line window. Partial matches show as needs review.",
+    cvLegend: "Your CV",
+    uploadPdf: "Upload PDF",
+    pasteText: "Paste text",
+    dropTitle: "Drop a PDF here",
+    dropSub: "or choose a file. Max 5 MB.",
+    removeFile: "Remove file",
+    jdLegend: "The job",
+    companyLabel: "Company",
+    roleLabel: "Role",
+    urlLabel: "Company URL",
+    optional: "optional",
+    analyzeBtn: "Analyze fit",
+    privacy:
+      "Your CV is sent to the parser to build the report. Checkpoints stay isolated by run.",
+    inProgress: "In progress",
+    readingProof: "Reading the proof.",
+    liveSteps: "Live LangGraph steps from the parser and matcher. No fake timers.",
+    progressNote:
+      "This usually takes 5 to 20 seconds. The first run may load the embedding model.",
+    copyDraft: "Copy draft",
+    dagTitle: "LangGraph StateGraph",
+    evidenceTitle: "Requirements",
+    researchTitle: "Company research",
+    outreachTitle: "Outreach draft",
+    copy: "Copy",
+    bulletsTitle: "Tailored bullets",
+    snapshotTitle: "CV snapshot",
+    providerTitle: "Provider",
+    methodFooter:
+      "Method: exact word-boundary checks in a 5-line window. Embeddings only retrieve candidates. Partial matches do not count.",
+    feedTitle: "Find work that fits your CV.",
+    feedSub:
+      "Step 1: upload your CV here. Step 2: find jobs from free APIs. Step 3: check the fit. The finder reads your headline and skills.",
+    finderDropSub:
+      "or choose a file. Max 5 MB. Pasted CV text from Check a job also works.",
+    findJobs: "Find jobs from my CV",
+    useSampleCv: "Use sample CV",
+    finderNote: "Free APIs only. No new scraper in FitScout.",
+    results: "Results",
+    keep7: "Keep fit 7+ only",
+    refreshHunter: "Refresh hunter",
+    errorTitle: "We could not finish that report.",
+    tryAgain: "Try again",
+    footerText: "FitScout. No invented years, employers or stacks.",
+    covered: "Covered",
+    partial: "Needs review",
+    gap: "Gap",
+    missingLabel: "Missing",
+    noEvidence: "No matching line found in the CV.",
+  },
+  es: {
+    navCheck: "Evaluar vacante",
+    navJobs: "Empleos para ti",
+    newAnalysis: "Nuevo análisis",
+    heroBadge: "Gratis · Sin crear cuenta",
+    heroTitle: "Comprueba si encajas en una vacante — con pruebas.",
+    heroSub:
+      "Sube tu CV y pega la vacante. FitScout revisa línea por línea qué puedes probar, resalta la evidencia exacta, marca lo que falta y redacta tu mensaje.",
+    heroCta: "Evaluar una vacante →",
+    trySample: "Probar ejemplo",
+    trust1: "✓ Citas exactas de tu CV",
+    trust2: "✓ Sin inventar experiencia",
+    trust3: "✓ ~15s por reporte",
+    scanBadge: "Escaneo en vivo",
+    scanResult: "Buen ajuste · 3 cubiertos · 1 revisar",
+    how1Title: "Sube tu CV",
+    how1Sub: "Carga un PDF o pega el texto.",
+    how2Title: "Pega la vacante",
+    how2Sub: "Descartamos beneficios y relleno.",
+    how3Title: "Recibe prueba citada",
+    how3Sub: "Puntaje, citas exactas, brechas y borrador.",
+    formTitle: "Empieza tu revisión",
+    formSub:
+      "Verificación exacta por límites de palabra en ventana de 5 líneas. Los parciales quedan por revisar.",
+    cvLegend: "Tu CV",
+    uploadPdf: "Subir PDF",
+    pasteText: "Pegar texto",
+    dropTitle: "Arrastra tu PDF aquí",
+    dropSub: "o elige un archivo. Máx 5 MB.",
+    removeFile: "Quitar archivo",
+    jdLegend: "La vacante",
+    companyLabel: "Empresa",
+    roleLabel: "Rol",
+    urlLabel: "URL de la empresa",
+    optional: "opcional",
+    analyzeBtn: "Analizar ajuste",
+    privacy:
+      "Tu CV se envía al parser para construir el reporte. Los checkpoints quedan aislados por ejecución.",
+    inProgress: "En progreso",
+    readingProof: "Leyendo la evidencia.",
+    liveSteps: "Pasos reales de LangGraph. Sin temporizadores falsos.",
+    progressNote:
+      "Esto suele tardar entre 5 y 20 segundos. La primera ejecución puede cargar el modelo de embeddings.",
+    copyDraft: "Copiar borrador",
+    dagTitle: "LangGraph StateGraph",
+    evidenceTitle: "Requisitos",
+    researchTitle: "Investigación de empresa",
+    outreachTitle: "Borrador de contacto",
+    copy: "Copiar",
+    bulletsTitle: "Bullets recomendados",
+    snapshotTitle: "Resumen del CV",
+    providerTitle: "Proveedor",
+    methodFooter:
+      "Método: verificación exacta por límites de palabra en ventana de 5 líneas. Los embeddings solo recuperan candidatos. Los parciales no suman.",
+    feedTitle: "Encuentra empleos para tu CV.",
+    feedSub:
+      "Paso 1: sube tu CV. Paso 2: busca en APIs gratuitas. Paso 3: evalúa el ajuste con tu CV.",
+    finderDropSub:
+      "o elige un archivo. Máx 5 MB. También funciona el texto pegado en Evaluar vacante.",
+    findJobs: "Buscar empleos para mi CV",
+    useSampleCv: "Usar CV de ejemplo",
+    finderNote: "Solo APIs gratuitas. Sin scrapers nuevos en FitScout.",
+    results: "Resultados",
+    keep7: "Solo ajuste 7+",
+    refreshHunter: "Actualizar hunter",
+    errorTitle: "No pudimos terminar ese reporte.",
+    tryAgain: "Intentar de nuevo",
+    footerText: "FitScout. Sin inventar años, empleadores ni stacks.",
+    covered: "Cubierto",
+    partial: "Por revisar",
+    gap: "Brecha",
+    missingLabel: "Falta",
+    noEvidence: "No se encontró línea coincidente en el CV.",
+  },
+};
+
 const state = {
+  lang: localStorage.getItem(LANG_KEY) === "es" ? "es" : "en",
+  openEvidence: 0,
   cvMode: "file",
   cvFile: null,
   sample: false,
@@ -383,27 +538,161 @@ function renderReportSteps(steps) {
     .join("");
 }
 
-function evidenceRow(item, index) {
+function t(key) {
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+}
+
+function applyLang(lang) {
+  state.lang = lang === "es" ? "es" : "en";
+  localStorage.setItem(LANG_KEY, state.lang);
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll(".v15-lang-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.lang === state.lang);
+  });
+  if (state.job && state.job.result) {
+    renderReport(state.job);
+  }
+}
+
+function highlightEvidence(text, reqText, skills, status) {
+  const safe = escapeHtml(text || "");
+  if (!safe || status === "gap") return safe;
+  const cls = status === "covered" ? "hl-covered" : "hl-partial";
+  const rawTerms = [
+    ...(skills || []),
+    ...(String(reqText || "")
+      .split(/[^A-Za-z0-9.+#-]+/)
+      .filter((w) => w.length >= 3)),
+  ];
+  const stop = new Set([
+    "the", "and", "for", "with", "from", "that", "this", "have", "has",
+    "your", "our", "you", "strong", "solid", "hands", "years", "year",
+    "experience", "skills", "skill", "using", "production", "features",
+  ]);
+  const terms = [...new Set(rawTerms)]
+    .filter((w) => !stop.has(w.toLowerCase()))
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 14);
+  if (!terms.length) return safe;
+  const escaped = terms.map((w) =>
+    escapeHtml(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+  );
+  const re = new RegExp(`(?<![A-Za-z0-9])(${escaped.join("|")})(?![A-Za-z0-9])`, "gi");
+  return safe.replace(re, `<mark class="${cls}">$1</mark>`);
+}
+
+function renderDonut(score, band) {
+  const color =
+    band === "fit" ? "#10b981" : band === "stretch" ? "#f59e0b" : "#94a3b8";
+  const r = 40;
+  const c = 2 * Math.PI * r;
+  const pct = Math.max(0, Math.min(10, Number(score) || 0)) * 10;
+  const dash = (pct / 100) * c;
+  $("score-donut").innerHTML = `<svg width="96" height="96" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+    <circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+      stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>
+    <text x="50" y="49" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="800" fill="#0f172a">${escapeHtml(score)}</text>
+    <text x="50" y="69" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">/10</text>
+  </svg>`;
+}
+
+function renderStackedBar(covered, partial, gaps) {
+  const total = Math.max(1, covered + partial + gaps);
+  const cPct = (covered / total) * 100;
+  const pPct = (partial / total) * 100;
+  const gPct = (gaps / total) * 100;
+  $("score-stacked").innerHTML = [
+    covered ? `<div class="v15-seg-covered" style="width:${cPct}%"></div>` : "",
+    partial ? `<div class="v15-seg-partial" style="width:${pPct}%"></div>` : "",
+    gaps ? `<div class="v15-seg-gap" style="width:${gPct}%"></div>` : "",
+  ].join("");
+}
+
+function renderDag(result) {
+  const judgeActive = result.judge && result.judge !== "off";
+  const resStatus = (result.research && result.research.status) || "skipped";
+  const resFill =
+    resStatus === "ok"
+      ? "#ecfdf5"
+      : resStatus === "error"
+        ? "#fef2f2"
+        : "#f1f5f9";
+  const resStroke =
+    resStatus === "ok"
+      ? "#10b981"
+      : resStatus === "error"
+        ? "#ef4444"
+        : "#cbd5e1";
+  const resText =
+    resStatus === "ok"
+      ? "#065f46"
+      : resStatus === "error"
+        ? "#991b1b"
+        : "#64748b";
+  const judgeFill = judgeActive ? "#fffbeb" : "#f8fafc";
+  const judgeStroke = judgeActive ? "#f59e0b" : "#cbd5e1";
+  const judgeText = judgeActive ? "#b45309" : "#94a3b8";
+  $("dag-status").textContent = judgeActive ? "judge active" : "parallel";
+  $("langgraph-dag").innerHTML = `<svg viewBox="0 0 560 112">
+    <path d="M58 56 C95 56, 95 22, 132 22" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M58 56 L132 56" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M58 56 C95 56, 95 90, 132 90" fill="none" stroke="${resStroke}" stroke-width="2"/>
+    <path d="M236 22 C270 22, 270 56, 298 56" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M236 56 L298 56" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M236 90 C270 90, 270 56, 298 56" fill="none" stroke="${resStroke}" stroke-width="2"/>
+    <path d="M368 56 L400 56" fill="none" stroke="${judgeStroke}" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M472 56 L496 56" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="38" cy="56" r="17" fill="#0f172a"/>
+    <text x="38" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">IN</text>
+    <rect x="132" y="8" width="104" height="28" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="184" y="26" text-anchor="middle" font-size="12" font-weight="600" fill="#065f46">parse_cv</text>
+    <rect x="132" y="42" width="104" height="28" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="184" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#065f46">parse_jd</text>
+    <rect x="132" y="76" width="104" height="28" rx="8" fill="${resFill}" stroke="${resStroke}" stroke-width="1.5"/>
+    <text x="184" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="${resText}">research</text>
+    <rect x="298" y="40" width="70" height="32" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="333" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">match</text>
+    <rect x="400" y="40" width="72" height="32" rx="8" fill="${judgeFill}" stroke="${judgeStroke}" stroke-width="1.5"/>
+    <text x="436" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="${judgeText}">judge</text>
+    <circle cx="516" cy="56" r="17" fill="#10b981"/>
+    <text x="516" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">OK</text>
+  </svg>`;
+}
+
+function evidenceRow(item, index, skills) {
   const statusLabel =
     item.status === "covered"
-      ? "Covered"
+      ? t("covered")
       : item.status === "partial"
-        ? "Needs review"
-        : "Gap";
+        ? t("partial")
+        : t("gap");
+  const open = state.openEvidence === index;
   const missing = (item.missing || [])
     .map((group) => group.join(" / "))
     .join(", ");
   const quote = item.evidence
-    ? `<p class="evidence-quote">${escapeHtml(item.evidence)}</p>`
-    : "";
+    ? `<p class="evidence-quote">${highlightEvidence(item.evidence, item.text, skills, item.status)}</p>`
+    : `<p class="evidence-quote">${escapeHtml(t("noEvidence"))}</p>`;
   const missingText = missing
-    ? `<p class="evidence-missing"><strong>Missing:</strong> ${escapeHtml(missing)}</p>`
+    ? `<p class="v15-acc-missing"><strong>${escapeHtml(t("missingLabel"))}:</strong> ${escapeHtml(missing)}</p>`
     : "";
-  return `<article class="evidence-row ${escapeHtml(item.status)}"><span class="evidence-num">${String(
-    index + 1,
-  ).padStart(2, "0")}</span><div class="evidence-main"><div class="evidence-title-row"><h4 class="evidence-title">${escapeHtml(
-    item.text,
-  )}</h4><span class="status ${escapeHtml(item.status)}">${statusLabel}</span></div>${quote}${missingText}</div></article>`;
+  return `<article class="v15-acc-row">
+    <button type="button" class="v15-acc-trigger" data-acc="${index}" aria-expanded="${String(open)}">
+      <span class="v15-acc-left">
+        <span class="v15-dot ${escapeHtml(item.status)}"></span>
+        <span class="v15-acc-title">${escapeHtml(item.text)}</span>
+      </span>
+      <span class="v15-acc-right">
+        <span class="v15-status-pill ${escapeHtml(item.status)}">${escapeHtml(statusLabel)}</span>
+        <span class="v15-chevron" aria-hidden="true">${open ? "▴" : "▾"}</span>
+      </span>
+    </button>
+    <div class="v15-acc-body"${open ? "" : " hidden"}>${quote}${missingText}</div>
+  </article>`;
 }
 
 function renderBadges(result) {
@@ -476,11 +765,14 @@ function renderReport(job) {
   $("report-score").innerHTML = `${result.score}<span class="score-den">/10</span>`;
   $("report-score").className = `score ${band}`;
   $("report-band").textContent = result.band;
-  $("report-band").className = `band ${band}`;
+  $("report-band").className = `v15-band-pill ${band}`;
   $("report-coverage").textContent = `Coverage ${coverage}%`;
   const fill = $("score-bar-fill");
   fill.style.width = `${coverage}%`;
   fill.className = `fill ${band}`;
+  renderDonut(result.score, band);
+  renderStackedBar(covered, partial, gaps);
+  renderDag(result);
   const parts = [`${covered} of ${total} requirements covered`];
   if (partial) {
     parts.push(
@@ -490,14 +782,19 @@ function renderReport(job) {
   if (gaps) {
     parts.push(`${gaps} ${gaps === 1 ? "gap" : "gaps"}`);
   }
-  $("report-summary").textContent = `${parts.join(". ")}.`;
-  $("evidence-count").textContent = `${covered} covered / ${partial} review / ${gaps} gap${
-    gaps === 1 ? "" : "s"
-  }`;
-  $("evidence-list").innerHTML = requirements.length
-    ? requirements.map(evidenceRow).join("")
-    : '<div class="empty"><p>No requirements found in this job description.</p><p>Try a post with a clear requirements section.</p></div>';
+  $("report-summary").textContent = `${parts.join(" · ")}`;
+  $("evidence-count").textContent = `${covered} ${t("covered").toLowerCase()} / ${partial} ${t("partial").toLowerCase()} / ${gaps} ${t("gap").toLowerCase()}`;
   const skills = result.cv_skills || [];
+  $("evidence-list").innerHTML = requirements.length
+    ? requirements.map((item, idx) => evidenceRow(item, idx, skills)).join("")
+    : '<div class="empty"><p>No requirements found in this job description.</p><p>Try a post with a clear requirements section.</p></div>';
+  $("evidence-list").querySelectorAll("[data-acc]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.acc);
+      state.openEvidence = state.openEvidence === idx ? -1 : idx;
+      renderReport(state.job);
+    });
+  });
   $("skills-count").textContent = `${skills.length} skills found`;
   $("skills-list").innerHTML =
     skills
@@ -804,6 +1101,18 @@ function init() {
   );
   $("cv-file-clear").addEventListener("click", () => setFile(null));
   $("sample-button").addEventListener("click", useSample);
+  const sampleHero = $("sample-hero-button");
+  if (sampleHero) {
+    sampleHero.addEventListener("click", () => {
+      useSample();
+      const formEl = $("analyze-form");
+      if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  document.querySelectorAll(".v15-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+  applyLang(state.lang);
 
   const drop = $("cv-drop");
   ["dragenter", "dragover"].forEach((name) =>
