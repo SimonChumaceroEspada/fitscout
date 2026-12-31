@@ -5,6 +5,7 @@
 [![CI](https://github.com/SimonChumaceroEspada/fitscout/actions/workflows/ci.yml/badge.svg)](https://github.com/SimonChumaceroEspada/fitscout/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.3-1C3C3C)](https://github.com/langchain-ai/langgraph)
 [![LLM](https://img.shields.io/badge/LLM-Groq%20gpt--oss--120b-F55036)](https://groq.com/)
 [![Embeddings](https://img.shields.io/badge/Embeddings-FastEmbed%20bge--small--en--v1.5-FFD21E)](https://github.com/qdrant/fastembed)
 [![Postgres](https://img.shields.io/badge/Postgres-pgvector-4169E1?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
@@ -31,6 +32,7 @@ Real screen recordings of the live app: CV and JD input, score and evidence, gap
 | Area | What FitScout does |
 | --- | --- |
 | **Structured LLM parsing** | Groq `openai/gpt-oss-120b` reads the JD with a strict schema. If the rate limit hits, it falls back to `openai/gpt-oss-20b`, then to an offline parser. The CV is passed to the LLM so the parser uses real CV terms. |
+| **LangGraph orchestration** | Real `StateGraph` (`app/graph.py`) with parallel fan-out (`parse_cv`, `parse_jd`, `web_research` -> `match`), conditional routing (`needs_review` -> `judge`), retry loop bounded by `MAX_ITERATIONS`, and `PostgresSaver` checkpointing (`allowed_msgpack_modules` allowlist). |
 | **Retrieval + exact verdict** | FastEmbed `bge-small-en-v1.5` retrieves candidate CV lines. The score comes from whole-word checks in a 5-line window, so embeddings narrow the search but never decide the verdict. |
 | **Evaluation-driven** | A 20-pair golden set plus 5 real PDF pairs. CI runs `pytest` and the golden set on every push. Calibration comes from printed numbers, not guesses. |
 | **Hallucination guard** | Generated text uses an allowlist of words from the CV or the JD. No invented years, employers or stacks. Partial evidence shows as "needs review" and does not count. |
@@ -56,7 +58,7 @@ People apply to jobs blindly. A generic match score does not show if the CV prov
 ## ✨ What it does
 
 - Upload a PDF or paste the CV.
-- Paste the job description (JD) and optional company and role.
+- Paste the job description (JD) and optional company, role, and company URL (for salary and stack research signals).
 - See real progress: upload, parse, match, report, done.
 - Read the score, evidence, needs review, gaps, CV snapshot, outreach draft and tailored bullets.
 - See the provider: Groq model or offline; embeddings or all-lines; judge off or model; exact scorer.
@@ -84,8 +86,8 @@ The first request loads the embedding model (bge-small-en-v1.5). Set `USE_EMBEDD
 ## 🔌 API
 
 - `GET /health`
-- `POST /analyze` JSON: `cv_text`, `jd_text`, `company`, `role`.
-- `POST /analyze/jobs` form: CV text or PDF, JD, company, role. Returns a job id.
+- `POST /analyze` JSON: `cv_text`, `jd_text`, `company`, `role`, optional `company_url`. Returns score, evidence, gaps, draft, and `research`.
+- `POST /analyze/jobs` form: CV text or PDF, JD, company, role, optional `company_url`. Returns a job id.
 - `GET /analyze/jobs/{id}`: real steps and the report.
 - `GET /feed`: hunter links from the daily files.
 - `POST /finder/jobs` form: CV text or PDF, country, worldwide, max results. Returns API jobs adapted from the CV.
@@ -99,15 +101,15 @@ The API finder is separate. It builds search queries from the CV headline, skill
 
 ## 🔒 Privacy
 
-The CV is sent to Groq for parsing. The report and the job are kept in memory for one hour, not in a database. The app does not write the CV to disk. Do not send CV text to Google's free tier: it uses inputs to improve products.
+The CV is sent to Groq for parsing. Job polling state stays in memory for one hour. When `DATABASE_URL` is configured, LangGraph persists graph checkpoints in Postgres via `PostgresSaver` with an explicit msgpack allowlist (`CVProfile`, `Requirement`, `MatchResult`). The app does not write the CV to disk. Do not send CV text to Google's free tier: it uses inputs to improve products.
 
 ## 🧰 Stack
 
-FastAPI, pgvector, FastEmbed bge-small-en-v1.5, Groq `openai/gpt-oss-120b`, Docker, GitHub Actions. The UI is plain HTML, CSS and JavaScript with no build step.
+LangGraph, FastAPI, pgvector (`PostgresSaver`), FastEmbed bge-small-en-v1.5, Groq `openai/gpt-oss-120b`, Docker, GitHub Actions. The UI is plain HTML, CSS and JavaScript with no build step.
 
 ## 🧪 Tests and evals
 
-- `pytest` covers the API, jobs, feed, report copy, rate limiting and the 20-pair gate.
+- `pytest` covers the API, LangGraph contract (`tests/test_graph.py`), company research (`tests/test_research.py`), jobs, feed, report copy, rate limiting, and the 20-pair gate.
 - `python evals/judge.py` runs the 20-pair golden set.
 - `python evals/judge.py --real` runs the 5 real PDF pairs.
 - CI (`.github/workflows/ci.yml`) runs `pytest -q` and `python evals/judge.py` on every push and pull request.

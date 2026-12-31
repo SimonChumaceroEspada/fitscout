@@ -26,7 +26,7 @@ Provider decision (2026-11-19): Groq `openai/gpt-oss-120b` for the JD parser and
 - [x] 20 golden pairs JSON + judge script; GitHub Action blocks merge on score drop.
 - [x] Simple page: paste boxes, score bar, evidence lines, outreach draft.
 - [x] Live progress map on the main page: real API events for parse, match and report. No fake timers.
-- [ ] Deploy to AWS EC2 free tier, post live link.
+- [x] Deploy to AWS EC2 free tier, post live link. (`https://fitscout-simon.duckdns.org/`)
 
 ## Phase 4 - Hybrid wiring (day 6, reuses existing hunter)
 - [x] Read items from `D:/Hermes/Job1/career-ops-nuevo/data/xray-auto-*.md` (already generated daily by `xray_hunter.py`, do NOT rewrite discovery).
